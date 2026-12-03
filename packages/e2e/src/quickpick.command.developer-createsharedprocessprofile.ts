@@ -2,12 +2,13 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'quickpick.command.developer-createsharedprocessprofile'
 
+// Requires the editor integration that provides the Developer: Create Shared Process Profile command to Quick Pick.
 export const skip = 1
 
 export const test: Test = async ({ expect, FileSystem, Locator, QuickPick, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await QuickPick.executeCommand('>Developer: Create Shared Process Profile')
 
   // act

@@ -4,7 +4,7 @@ import { parseGoToLinePosition } from '../ParseGoToLinePosition/ParseGoToLinePos
 import * as QuickPickPrefix from '../QuickPickPrefix/QuickPickPrefix.ts'
 import * as QuickPickReturnValue from '../QuickPickReturnValue/QuickPickReturnValue.ts'
 
-export const selectPick = async (item: any, value: string): Promise<SelectPickResult> => {
+export const selectPick = async (item: unknown, value: string): Promise<SelectPickResult> => {
   if (value.startsWith(QuickPickPrefix.GoToLine)) {
     const position = parseGoToLinePosition(value)
     if (position) {

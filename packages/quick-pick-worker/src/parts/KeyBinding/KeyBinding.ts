@@ -1,5 +1,5 @@
 export interface KeyBinding {
-  readonly args?: any
+  readonly args?: readonly unknown[]
   readonly command: string
   readonly key: number
   readonly when: number

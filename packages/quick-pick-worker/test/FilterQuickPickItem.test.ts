@@ -16,22 +16,12 @@ test('returns empty array for no match', () => {
   expect(result).toEqual([])
 })
 
-test('returns matches for exact match', () => {
-  const result = FilterQuickPickItem.filterQuickPickItem('test', 'test')
-  expect(result.length).toBeGreaterThan(0)
-})
-
-test('returns matches for partial match', () => {
-  const result = FilterQuickPickItem.filterQuickPickItem('te', 'test')
-  expect(result.length).toBeGreaterThan(0)
-})
-
-test('returns matches for case insensitive match', () => {
-  const result = FilterQuickPickItem.filterQuickPickItem('TEST', 'test')
-  expect(result.length).toBeGreaterThan(0)
-})
-
-test('returns matches for scattered characters', () => {
-  const result = FilterQuickPickItem.filterQuickPickItem('ts', 'test')
+test.each([
+  { name: 'returns matches for exact match', value: 'test' },
+  { name: 'returns matches for partial match', value: 'te' },
+  { name: 'returns matches for case insensitive match', value: 'TEST' },
+  { name: 'returns matches for scattered characters', value: 'ts' },
+] as const)('$name', ({ value }) => {
+  const result = FilterQuickPickItem.filterQuickPickItem(value, 'test')
   expect(result.length).toBeGreaterThan(0)
 })

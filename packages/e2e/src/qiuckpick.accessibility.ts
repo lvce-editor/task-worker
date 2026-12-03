@@ -15,8 +15,9 @@
 // windows narrator says:  ""
 // orca says:  "No results"
 
-export const name = 'quickpick.accessibility'
+export const name = 'qiuckpick.accessibility'
 
+// Requires the renderer integration for the Quick Pick actions in this scenario.
 export const skip = 1
 
 export const test = async ({ expect, Locator, QuickPick }): Promise<void> => {

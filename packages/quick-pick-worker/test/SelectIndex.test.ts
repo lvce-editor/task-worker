@@ -59,7 +59,7 @@ test('selectIndex calls select function and returns state for Hide command', asy
       label: 'test',
       matches: [],
       uri: '',
-    } as CommandItem,
+    },
   ]
   const state: QuickPickState = {
     ...CreateDefaultState.createDefaultState(),
@@ -93,7 +93,7 @@ test('selectIndex handles default command case', async () => {
       label: 'test',
       matches: [],
       uri: '',
-    } as CommandItem,
+    },
   ]
   const state: QuickPickState = {
     ...CreateDefaultState.createDefaultState(),
@@ -125,7 +125,7 @@ test('selectIndex opens the color theme provider from the command palette', asyn
       label: 'Preferences: Color Theme',
       matches: [],
       uri: '',
-    } as CommandItem,
+    },
   ]
   const state: QuickPickState = {
     ...CreateDefaultState.createDefaultState(),
@@ -166,7 +166,7 @@ test('selectIndex calculates actualIndex correctly with minLineY', async () => {
       label: 'first',
       matches: [],
       uri: '',
-    } as CommandItem,
+    },
     {
       description: '',
       direntType: 1,
@@ -176,7 +176,7 @@ test('selectIndex calculates actualIndex correctly with minLineY', async () => {
       label: 'second',
       matches: [],
       uri: '',
-    } as CommandItem,
+    },
     {
       description: '',
       direntType: 1,
@@ -186,7 +186,7 @@ test('selectIndex calculates actualIndex correctly with minLineY', async () => {
       label: 'third',
       matches: [],
       uri: '',
-    } as CommandItem,
+    },
     {
       description: '',
       direntType: 1,
@@ -196,7 +196,7 @@ test('selectIndex calculates actualIndex correctly with minLineY', async () => {
       label: 'fourth',
       matches: [],
       uri: '',
-    } as CommandItem,
+    },
     {
       description: '',
       direntType: 1,
@@ -206,7 +206,7 @@ test('selectIndex calculates actualIndex correctly with minLineY', async () => {
       label: 'fifth',
       matches: [],
       uri: '',
-    } as CommandItem,
+    },
     {
       description: '',
       direntType: 1,
@@ -216,7 +216,7 @@ test('selectIndex calculates actualIndex correctly with minLineY', async () => {
       label: 'sixth',
       matches: [],
       uri: '',
-    } as CommandItem,
+    },
   ]
   const state: QuickPickState = {
     ...CreateDefaultState.createDefaultState(),
@@ -322,7 +322,7 @@ test('selectIndex closes the command palette before opening keybindings', async 
       label: 'Preferences: Open Default Key Bindings',
       matches: [],
       uri: '',
-    } as CommandItem,
+    },
   ]
   const state: QuickPickState = {
     ...CreateDefaultState.createDefaultState(),

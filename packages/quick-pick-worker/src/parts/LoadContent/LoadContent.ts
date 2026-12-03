@@ -1,5 +1,6 @@
 import type { AsyncCommandContext } from '@lvce-editor/viewlet-registry'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
+import type { CustomQuickPickOptions } from '../CustomQuickPickOptions/CustomQuickPickOptions.ts'
 import type { QuickPickState } from '../QuickPickState/QuickPickState.ts'
 import * as Assert from '../Assert/Assert.ts'
 import * as FilterQuickPickItems from '../FilterQuickPickItems/FilterQuickPickItems.ts'
@@ -40,13 +41,11 @@ const parseArgs = (subId: number, args: readonly unknown[]): ParsedArgs => {
       placeholder: '',
     }
   }
+  const options = last as CustomQuickPickOptions
   return {
-    // @ts-ignore
-    ignoreFocusOut: Boolean(last.ignoreFocusOut),
-    // @ts-ignore
-    initialValue: last.initialValue ? String(last.initialValue) : '',
-    // @ts-ignore
-    placeholder: last.placeholder ? String(last.placeholder) : '',
+    ignoreFocusOut: Boolean(options.ignoreFocusOut),
+    initialValue: options.initialValue || '',
+    placeholder: options.placeholder || '',
   }
 }
 

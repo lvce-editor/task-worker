@@ -14,7 +14,9 @@ const toProtoVisibleItem = (name: string): ProtoVisibleItem => {
   return pick
 }
 
-export const getPicks = async (searchValue: string, args?: any, { assetDir = '', platform = 0 } = {}): Promise<readonly ProtoVisibleItem[]> => {
+export const getPicks = async ({ assetDir = '', platform = 0 }: Readonly<{ assetDir?: string; platform?: number }> = {}): Promise<
+  readonly ProtoVisibleItem[]
+> => {
   const colorThemeNames = await GetColorThemeNames.getColorThemeNames(assetDir, platform)
   const picks = colorThemeNames.map(toProtoVisibleItem)
   return picks

@@ -35,7 +35,7 @@ export const getDefaultBuildTask = (content: string): Task => {
   if (typeof task.command !== 'string' || task.command.trim() === '' || /[\r\n]/.test(task.command)) {
     throw new Error('The default build task must have a command.')
   }
-  if (task.type !== undefined && task.type !== 'shell' && task.type !== 'process') {
+  if (task.type !== undefined && !['shell', 'process'].includes(task.type as string)) {
     throw new Error('The default build task uses an unsupported type.')
   }
   if (task.args !== undefined && (!Array.isArray(task.args) || task.args.some((arg: unknown) => typeof arg !== 'string' || /[\r\n]/.test(arg)))) {

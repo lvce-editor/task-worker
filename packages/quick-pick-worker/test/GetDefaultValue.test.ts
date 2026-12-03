@@ -28,6 +28,5 @@ test('returns empty string for empty uri', () => {
 })
 
 test('returns empty string for undefined uri', () => {
-  // @ts-ignore
   expect(GetDefaultValue.getDefaultValue(undefined)).toBe('')
 })

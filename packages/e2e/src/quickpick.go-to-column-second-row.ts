@@ -2,13 +2,14 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'quickpick.go-to-column-second-row'
 
+// Requires the integrated Quick Pick and workspace filesystem fixtures.
 export const skip = 1
 
 export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main, QuickPick, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/a.txt`, 'abc\ndef')
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await Main.openUri(`${tmpDir}/a.txt`)
   await QuickPick.open()
   // eslint-disable-next-line sonarjs/no-hardcoded-ip

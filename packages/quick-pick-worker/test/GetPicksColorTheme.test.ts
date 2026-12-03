@@ -8,7 +8,7 @@ test('getPicks returns color theme names as picks', async () => {
     'ColorTheme.getColorThemeNames': () => colorThemeNames,
   })
 
-  const result = await GetPicksColorTheme.getPicks('')
+  const result = await GetPicksColorTheme.getPicks()
 
   expect(result).toHaveLength(3)
   expect(result[0]).toEqual({
@@ -30,7 +30,7 @@ test('getPicks returns empty array when no color themes', async () => {
     'ColorTheme.getColorThemeNames': () => [],
   })
 
-  const result = await GetPicksColorTheme.getPicks('search')
+  const result = await GetPicksColorTheme.getPicks()
 
   expect(result).toEqual([])
   expect(mockRpc.invocations).toEqual([['ColorTheme.getColorThemeNames', '', 0]])

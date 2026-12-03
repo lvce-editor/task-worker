@@ -1,6 +1,6 @@
 import * as Id from '../Id/Id.ts'
 
-const callbacks: Record<number, any> = Object.create(null)
+const callbacks: Record<number, (value: unknown) => void> = Object.create(null)
 
 interface CallbackResult {
   readonly id: number

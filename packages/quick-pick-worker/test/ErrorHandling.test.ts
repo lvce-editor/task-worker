@@ -62,7 +62,7 @@ test('showErrorDialog handles error without all properties', async () => {
     'ErrorHandling.showErrorDialog': () => {},
   })
 
-  const error: any = { message: 'simple error' }
+  const error: unknown = { message: 'simple error' }
 
   await ErrorHandling.showErrorDialog(error)
 

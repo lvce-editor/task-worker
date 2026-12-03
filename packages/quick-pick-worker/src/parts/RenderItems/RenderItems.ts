@@ -10,8 +10,7 @@ export const renderItemsDom = (state: QuickPickState): readonly VirtualDomNode[]
   if (state.initial) {
     return []
   }
-  const viewModel = CreateQuickPickViewModel.createQuickPickViewModel(state, state)
-  const { scrollBarHeight, scrollBarTop, visibleItems } = viewModel
+  const { scrollBarHeight, scrollBarTop, visibleItems } = CreateQuickPickViewModel.createQuickPickViewModel(state, state)
   const inputAriaLabel = GetQuickPickInputAriaLabel.getQuickPickInputAriaLabel(state.providerId, state.value, state.placeholder)
   return GetQuickPickVirtualDom.getQuickPickVirtualDom(
     visibleItems,

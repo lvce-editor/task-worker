@@ -13,7 +13,25 @@ export const create = ({
   readonly itemHeight: number
   readonly headerHeight?: number
   readonly minimumSliderSize?: number
-}): any => {
+}): Pick<
+  QuickPickState,
+  | 'deltaY'
+  | 'finalDeltaY'
+  | 'focusedIndex'
+  | 'headerHeight'
+  | 'itemHeight'
+  | 'items'
+  | 'maxLineY'
+  | 'minimumSliderSize'
+  | 'minLineY'
+  | 'scrollBarActive'
+  | 'scrollBarHeight'
+  | 'scrollBarPointerId'
+  | 'scrollBarPointerOffsetY'
+  | 'touchDifference'
+  | 'touchOffsetY'
+  | 'touchTimeStamp'
+> => {
   return {
     deltaY: 0,
     finalDeltaY: 0,
@@ -41,8 +59,8 @@ const getListHeight = (height: number, headerHeight: number): number => {
   return headerHeight
 }
 
-const clamp = (value: number, min: number, max: number): number => {
-  return Math.min(Math.max(value, min), max)
+const clamp = (value: number, max: number): number => {
+  return Math.min(Math.max(value, 0), max)
 }
 
 const getScrollBarHeight = (state: QuickPickState): number => {
@@ -73,7 +91,7 @@ export const setDeltaY = async (state: QuickPickState, deltaY: number, force = f
   } else if (deltaY > finalDeltaY) {
     deltaY = Math.max(finalDeltaY, 0)
   }
-  if (state.deltaY === deltaY && !force) {
+  if (!force && state.deltaY === deltaY) {
     return state
   }
   const minLineY = Math.round(deltaY / itemHeight)
@@ -109,7 +127,7 @@ export const handleScrollBarPointerDown = async (state: QuickPickState, clientY:
   }
   const scrollBarTop = getScrollBarTop(state, scrollBarHeight)
   const relativePointerY = getRelativePointerY(state, clientY)
-  const scrollBarPointerOffsetY = clamp(relativePointerY - scrollBarTop, 0, scrollBarHeight)
+  const scrollBarPointerOffsetY = clamp(relativePointerY - scrollBarTop, scrollBarHeight)
   const newState = {
     ...state,
     scrollBarActive: true,
@@ -130,7 +148,7 @@ export const handleScrollBarPointerMove = async (state: QuickPickState, clientY:
   const scrollBarSize = state.height - state.headerHeight
   const maxScrollBarTop = Math.max(scrollBarSize - scrollBarHeight, 0)
   const relativePointerY = getRelativePointerY(state, clientY) - state.scrollBarPointerOffsetY
-  const scrollBarTop = clamp(relativePointerY, 0, maxScrollBarTop)
+  const scrollBarTop = clamp(relativePointerY, maxScrollBarTop)
   const deltaY = Math.round(ScrollBarFunctions.getDeltaY(scrollBarTop, state.finalDeltaY, scrollBarSize, scrollBarHeight))
   return setDeltaY(state, deltaY)
 }

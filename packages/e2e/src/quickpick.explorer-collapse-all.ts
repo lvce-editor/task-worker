@@ -11,7 +11,7 @@ export const test: Test = async ({ expect, Explorer, FileSystem, Locator, QuickP
     { content: '', uri: `${tmpDir}/a/2.txt` },
   ])
   await FileSystem.mkdir(`${tmpDir}/b`)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await Explorer.expandRecursively()
   await SideBar.open('Explorer')
   await QuickPick.executeCommand('>Explorer: Collapse All')

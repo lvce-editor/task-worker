@@ -10,11 +10,13 @@ const getMatchRank = (label: string, matches: readonly number[], value: string):
   let wordStartMatches = 0
   for (let i = 1; i < matches.length; i += 2) {
     const start = matches[i]
-    if (start === 0 || !/[\p{L}\p{N}]/u.test(label[start - 1])) {
-      wordStartMatches++
-      if (wordStartMatches >= 2) {
-        return 2
-      }
+    if (start !== 0 && /[\p{L}\p{N}]/u.test(label[start - 1])) {
+      continue
+    }
+
+    wordStartMatches++
+    if (wordStartMatches >= 2) {
+      return 2
     }
   }
   let index = label.indexOf(value)

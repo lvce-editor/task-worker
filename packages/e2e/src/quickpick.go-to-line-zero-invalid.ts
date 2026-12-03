@@ -6,7 +6,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Main, QuickPick,
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/a.txt`, 'abc\ndef')
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await Main.openUri(`${tmpDir}/a.txt`)
   await QuickPick.open()
 

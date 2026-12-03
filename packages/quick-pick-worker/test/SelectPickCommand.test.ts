@@ -4,11 +4,6 @@ import type { ProtoVisibleItem } from '../src/parts/ProtoVisibleItem/ProtoVisibl
 import * as QuickPickReturnValue from '../src/parts/QuickPickReturnValue/QuickPickReturnValue.ts'
 import { selectPick } from '../src/parts/SelectPickCommand/SelectPickCommand.ts'
 
-interface CommandItem extends ProtoVisibleItem {
-  readonly args?: readonly unknown[]
-  readonly id: string
-}
-
 test('selectPickBuiltin calls RendererWorker.invoke with item id and args', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
     'AutoUpdater.checkForUpdates': () => {},
@@ -24,7 +19,7 @@ test('selectPickBuiltin calls RendererWorker.invoke with item id and args', asyn
     label: 'test',
     matches: [],
     uri: '',
-  } as CommandItem
+  }
 
   const result = await selectPick(pick)
 
@@ -42,7 +37,7 @@ test('selectPickBuiltin opens the language mode provider', async () => {
     label: 'Change Language Mode',
     matches: [],
     uri: '',
-  } as CommandItem
+  }
 
   const result = await selectPick(pick)
 
@@ -59,7 +54,7 @@ test('selectPickBuiltin opens the color theme provider', async () => {
     label: 'Preferences: Color Theme',
     matches: [],
     uri: '',
-  } as CommandItem
+  }
 
   const result = await selectPick(pick)
 
@@ -80,7 +75,7 @@ test('selectPickBuiltin returns Hide when shouldHide returns true', async () => 
     label: 'test',
     matches: [],
     uri: '',
-  } as CommandItem
+  }
 
   const result = await selectPick(pick)
 
@@ -102,7 +97,7 @@ test('selectPickBuiltin handles item without args', async () => {
     label: 'test',
     matches: [],
     uri: '',
-  } as CommandItem
+  }
 
   const result = await selectPick(pick)
 
@@ -124,7 +119,7 @@ test('selectPickExtension calls ExtensionHost.executeCommand and hides the quick
     label: 'test',
     matches: [],
     uri: '',
-  } as CommandItem
+  }
 
   const result = await selectPick(pick)
 
@@ -151,7 +146,7 @@ test('selectPickExtension handles errors and shows error dialog', async () => {
     label: 'test',
     matches: [],
     uri: '',
-  } as CommandItem
+  }
 
   const result = await selectPick(pick)
 

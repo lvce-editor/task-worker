@@ -3,42 +3,17 @@ import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefau
 import * as InputName from '../src/parts/InputName/InputName.ts'
 import * as RenderValue from '../src/parts/RenderValue/RenderValue.ts'
 
-test('renders value', () => {
+test.each([
+  { name: 'renders value', value2: 'test value', value3: 'test value' },
+  { name: 'renders empty value', value2: '', value3: '' },
+  { name: 'handles different values', value2: 'another value', value3: 'another value' },
+  { name: 'handles special characters in value', value2: 'test@example.com', value3: 'test@example.com' },
+] as const)('$name', ({ value2, value3 }) => {
   const oldState = CreateDefaultState.createDefaultState()
   const newState = {
     ...CreateDefaultState.createDefaultState(),
-    value: 'test value',
+    value: value2,
   }
 
-  expect(RenderValue.renderValue(oldState, newState)).toEqual(['Viewlet.setValueByName', newState.uid, InputName.QuickPickInput, 'test value'])
-})
-
-test('renders empty value', () => {
-  const oldState = CreateDefaultState.createDefaultState()
-  const newState = {
-    ...CreateDefaultState.createDefaultState(),
-    value: '',
-  }
-
-  expect(RenderValue.renderValue(oldState, newState)).toEqual(['Viewlet.setValueByName', newState.uid, InputName.QuickPickInput, ''])
-})
-
-test('handles different values', () => {
-  const oldState = CreateDefaultState.createDefaultState()
-  const newState = {
-    ...CreateDefaultState.createDefaultState(),
-    value: 'another value',
-  }
-
-  expect(RenderValue.renderValue(oldState, newState)).toEqual(['Viewlet.setValueByName', newState.uid, InputName.QuickPickInput, 'another value'])
-})
-
-test('handles special characters in value', () => {
-  const oldState = CreateDefaultState.createDefaultState()
-  const newState = {
-    ...CreateDefaultState.createDefaultState(),
-    value: 'test@example.com',
-  }
-
-  expect(RenderValue.renderValue(oldState, newState)).toEqual(['Viewlet.setValueByName', newState.uid, InputName.QuickPickInput, 'test@example.com'])
+  expect(RenderValue.renderValue(oldState, newState)).toEqual(['Viewlet.setValueByName', newState.uid, InputName.QuickPickInput, value3])
 })

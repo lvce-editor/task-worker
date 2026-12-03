@@ -4,9 +4,8 @@ export const name = 'quickpick.open-file'
 
 export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main, QuickPick, Workspace }) => {
   const tmpDirUri = await FileSystem.getTmpDir({ scheme: 'file' })
-  const tmpDirPath = decodeURIComponent(new URL(tmpDirUri).pathname).replace(/^\/([a-z]:)/i, '$1')
   await FileSystem.mkdir(`${tmpDirUri}/src`)
-  await Workspace.setPath(tmpDirPath)
+  await Workspace.setUri(tmpDirUri)
 
   for (const relativePath of ['example.txt', 'src/Ä 100% #.txt']) {
     const fileUri = `${tmpDirUri}/${relativePath.split('/').map(encodeURIComponent).join('/')}`

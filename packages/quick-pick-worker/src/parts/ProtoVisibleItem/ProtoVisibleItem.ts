@@ -6,6 +6,7 @@ export interface ProtoVisibleItem {
   readonly fileIcon: string
   readonly icon: string
   readonly iconName?: string
+  readonly id?: string | number
   readonly label: string
   readonly matches: readonly number[]
   readonly removeButton?: boolean

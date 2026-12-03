@@ -1,40 +1,18 @@
 import { expect, test } from '@jest/globals'
 import * as GetIndex from '../src/parts/GetIndex/GetIndex.ts'
 
-test('calculates index for first item', () => {
+test.each([
+  { expected: 0, name: 'calculates index for first item', y2: 150 },
+  { expected: 1, name: 'calculates index for second item', y2: 180 },
+  { expected: 2, name: 'calculates index for third item', y2: 210 },
+  { expected: 1, name: 'floors fractional results', y2: 195 },
+] as const)('$name', ({ expected, y2 }) => {
   const top = 100
   const headerHeight = 50
   const itemHeight = 30
-  const y = 150
+  const y = y2
   const result = GetIndex.getIndex(top, headerHeight, itemHeight, y)
-  expect(result).toBe(0)
-})
-
-test('calculates index for second item', () => {
-  const top = 100
-  const headerHeight = 50
-  const itemHeight = 30
-  const y = 180
-  const result = GetIndex.getIndex(top, headerHeight, itemHeight, y)
-  expect(result).toBe(1)
-})
-
-test('calculates index for third item', () => {
-  const top = 100
-  const headerHeight = 50
-  const itemHeight = 30
-  const y = 210
-  const result = GetIndex.getIndex(top, headerHeight, itemHeight, y)
-  expect(result).toBe(2)
-})
-
-test('floors fractional results', () => {
-  const top = 100
-  const headerHeight = 50
-  const itemHeight = 30
-  const y = 195
-  const result = GetIndex.getIndex(top, headerHeight, itemHeight, y)
-  expect(result).toBe(1)
+  expect(result).toBe(expected)
 })
 
 test('handles different item heights', () => {

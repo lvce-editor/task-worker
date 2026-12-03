@@ -14,11 +14,14 @@ test('reads a valid unexpired cache entry', async () => {
   const entry = { hash: 'a'.repeat(64), results: ['a.ts', 'b.ts'] }
   const invocations: unknown[][] = []
   CacheWorker.set({
-    invoke(method: string, ...args: readonly unknown[]) {
+    dispose: async (): Promise<void> => {},
+    async invoke(method: string, ...args: readonly unknown[]) {
       invocations.push([method, ...args])
       return createCacheResponse(JSON.stringify(entry))
     },
-  } as any)
+    invokeAndTransfer: async (): Promise<void> => {},
+    send: (): void => {},
+  })
 
   await expect(QuickPickCache.get('/workspace')).resolves.toEqual(entry)
   expect(invocations[0][0]).toBe('Cache.getCacheStorageItem')
@@ -27,14 +30,17 @@ test('reads a valid unexpired cache entry', async () => {
 
 test('ignores expired and malformed cache entries', async () => {
   CacheWorker.set({
-    invoke(_method: string, ...args: readonly unknown[]) {
+    dispose: async (): Promise<void> => {},
+    async invoke(_method: string, ...args: readonly unknown[]) {
       const request = String(args[0])
       if (request.includes('expired')) {
         return createCacheResponse(JSON.stringify({ hash: 'a'.repeat(64), results: [] }), new Date(Date.now() - 1000).toUTCString())
       }
       return createCacheResponse('{')
     },
-  } as any)
+    invokeAndTransfer: async (): Promise<void> => {},
+    send: (): void => {},
+  })
 
   await expect(QuickPickCache.get('/expired')).resolves.toBeUndefined()
   await expect(QuickPickCache.get('/malformed')).resolves.toBeUndefined()
@@ -43,11 +49,14 @@ test('ignores expired and malformed cache entries', async () => {
 test('writes entries with a 90 day expiry header', async () => {
   let invocation: unknown[] = []
   CacheWorker.set({
-    invoke(...args: readonly unknown[]) {
+    dispose: async (): Promise<void> => {},
+    async invoke(...args: readonly unknown[]) {
       invocation = [...args]
       return { success: true }
     },
-  } as any)
+    invokeAndTransfer: async (): Promise<void> => {},
+    send: (): void => {},
+  })
 
   const before = Date.now()
   const entry = { hash: 'b'.repeat(64), results: ['a.ts'] }

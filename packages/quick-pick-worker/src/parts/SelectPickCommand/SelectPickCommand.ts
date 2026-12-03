@@ -1,10 +1,11 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { ProtoVisibleItem } from '../ProtoVisibleItem/ProtoVisibleItem.ts'
+import type { SelectPickResult } from '../SelectPickRresult/SelectPickResult.ts'
 import * as ErrorHandling from '../ErrorHandling/ErrorHandling.ts'
 import * as QuickPickReturnValue from '../QuickPickReturnValue/QuickPickReturnValue.ts'
 import { shouldHide } from '../ShouldHide/ShouldHide.ts'
 
-const selectPickBuiltin = async (item: any): Promise<any> => {
+const selectPickBuiltin = async (item: ProtoVisibleItem & { readonly id: string }): Promise<SelectPickResult> => {
   if (item.id === 'QuickPick.showColorTheme') {
     return {
       command: QuickPickReturnValue.OpenColorTheme,
@@ -28,7 +29,7 @@ const selectPickBuiltin = async (item: any): Promise<any> => {
   }
 }
 
-const selectPickExtension = async (item: any, applicationId?: string): Promise<any> => {
+const selectPickExtension = async (item: ProtoVisibleItem & { readonly id: string }, applicationId?: string): Promise<SelectPickResult> => {
   const id = item.id.slice(4) // TODO lots of string allocation with 'ext.' find a better way to separate builtin commands from extension commands
   try {
     if (applicationId === undefined) {
@@ -48,11 +49,11 @@ const selectPickExtension = async (item: any, applicationId?: string): Promise<a
   }
 }
 
-export const selectPick = async (item: ProtoVisibleItem, _value = '', applicationId?: string): Promise<any> => {
-  // @ts-ignore
-  const { id } = item
+export const selectPick = async (item: ProtoVisibleItem, _value = '', applicationId?: string): Promise<SelectPickResult> => {
+  const command = item as ProtoVisibleItem & { readonly id: string }
+  const { id } = command
   if (id.startsWith('ext.')) {
-    return selectPickExtension(item, applicationId)
+    return selectPickExtension(command, applicationId)
   }
-  return selectPickBuiltin(item)
+  return selectPickBuiltin(command)
 }

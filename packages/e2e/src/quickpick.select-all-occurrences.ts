@@ -6,7 +6,7 @@ export const test: Test = async ({ Editor, FileSystem, Main, QuickPick, Workspac
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/a.txt`, 'abc\ndef\nabc\n')
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await Main.openUri(`${tmpDir}/a.txt`)
   await Editor.setSelections(new Uint32Array([0, 3, 0, 3]))
   await QuickPick.open()

@@ -6,10 +6,7 @@ import * as GetRenderer from '../GetRenderer/GetRenderer.ts'
 export const applyRender = (oldState: QuickPickState, newState: QuickPickState, diffResult: readonly number[]): readonly unknown[] => {
   const commands = []
   for (const item of diffResult) {
-    if (item === DiffType.Height) {
-      continue
-    }
-    if (item === DiffType.RenderFocusedIndex) {
+    if (item === DiffType.Height || item === DiffType.RenderFocusedIndex) {
       continue
     }
     if (item === DiffType.RenderFocus) {

@@ -5,7 +5,7 @@ import * as QuickPickEntryId from '../src/parts/QuickPickEntryId/QuickPickEntryI
 
 test('focusPick calls ColorTheme.setColorTheme for ColorTheme provider', async () => {
   using mockRpc = RendererWorker.registerMockRpc({
-    'ColorTheme.setColorTheme': (args: any) => {},
+    'ColorTheme.setColorTheme': (args: unknown) => {},
   })
 
   const pick = {
