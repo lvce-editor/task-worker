@@ -1,4 +1,5 @@
 import type { IGetPicks } from '../GetPicks/GetPicks.ts'
+import type { ProtoVisibleItem } from '../ProtoVisibleItem/ProtoVisibleItem.ts'
 import type { SelectPick } from '../SelectPick/SelectPick.ts'
 import * as GetPicksColorTheme from '../GetPicksColorTheme/GetPicksColorTheme.ts'
 import * as GetPicksCommand from '../GetPicksCommand/GetPicksCommand.ts'
@@ -47,7 +48,7 @@ export const selectPicks: readonly SelectPick[] = [
 ]
 
 export const getPicks: readonly IGetPicks[] = [
-  GetPicksColorTheme.getPicks,
+  (_value, _args, context): Promise<readonly ProtoVisibleItem[]> => GetPicksColorTheme.getPicks(context),
   GetPicksCommand.getPicks,
   GetPicksCustom.getPicks,
   GetPicksFile.getPicks,
@@ -58,7 +59,7 @@ export const getPicks: readonly IGetPicks[] = [
   GetPicksSymbol.getPicks,
   GetPicksView.getPicks,
   GetPicksWorkspaceSymbol.getPicks,
-  GetPicksLanguageMode.getPicks,
+  (_value, _args, context): Promise<readonly ProtoVisibleItem[]> => GetPicksLanguageMode.getPicks(context),
   GetPicksEndOfLine.getPicks,
   GetPicksIndentation.getPicks,
 ]

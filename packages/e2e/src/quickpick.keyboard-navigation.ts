@@ -1,14 +1,15 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'viewlet.quick-pick-keyboard-navigation'
+export const name = 'quickpick.keyboard-navigation'
 
+// Requires the integrated Quick Pick and workspace filesystem fixtures.
 export const skip = 1
 
 export const test: Test = async ({ expect, FileSystem, Locator, QuickPick, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file.txt`, '')
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
 
   // act
   await QuickPick.open()

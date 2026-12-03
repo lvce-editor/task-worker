@@ -5,7 +5,7 @@ import { goToPositionAndFocus } from '../GoToPositionAndFocus/GoToPositionAndFoc
 import * as QuickPickPrefix from '../QuickPickPrefix/QuickPickPrefix.ts'
 import * as QuickPickReturnValue from '../QuickPickReturnValue/QuickPickReturnValue.ts'
 
-export const selectPickGoToColumn = async (item: any, value: string): Promise<SelectPickResult> => {
+export const selectPickGoToColumn = async (item: unknown, value: string): Promise<SelectPickResult> => {
   if (value.startsWith(QuickPickPrefix.GoToColumn)) {
     const columnString = value.slice(2)
     const wantedColumn = Number(columnString)

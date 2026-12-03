@@ -8,7 +8,7 @@ export const skip = 1
 export const test: Test = async ({ expect, FileSystem, Locator, QuickPick, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await QuickPick.open()
   await QuickPick.setValue('> Help: About')
 

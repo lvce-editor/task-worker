@@ -1,4 +1,5 @@
 import type { AsyncCommandContext } from '@lvce-editor/viewlet-registry'
+import type { CustomQuickPickOptions } from '../CustomQuickPickOptions/CustomQuickPickOptions.ts'
 import type { QuickPickState } from '../QuickPickState/QuickPickState.ts'
 import * as FilterQuickPickItems from '../FilterQuickPickItems/FilterQuickPickItems.ts'
 import * as GetFilterValue from '../GetFilterValue/GetFilterValue.ts'
@@ -20,12 +21,12 @@ const isSamePicker = (state: QuickPickState, latestState: QuickPickState): boole
 }
 
 const isQuickInput = (args: readonly unknown[]): boolean => {
-  const options = args.at(-1) as any
+  const options = args.at(-1) as CustomQuickPickOptions | undefined
   return options?.mode === 'quickInput'
 }
 
 const isStaticQuickInput = (args: readonly unknown[]): boolean => {
-  const options = args.at(-1) as any
+  const options = args.at(-1) as CustomQuickPickOptions | undefined
   return options?.mode === 'quickInput' && options.quickInputId === undefined
 }
 

@@ -5,7 +5,7 @@ export const name = 'quickpick.toggle-side-bar-hide'
 export const test: Test = async ({ expect, FileSystem, Locator, QuickPick, SideBar, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Explorer')
   await QuickPick.executeCommand('>Layout: Toggle Side Bar')
 

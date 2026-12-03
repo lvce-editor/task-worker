@@ -7,7 +7,7 @@ export const test: Test = async ({ Command, Editor, expect, Extension, FileSyste
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/save.quick-pick-formatting`
   await FileSystem.writeFile(filePath, 'const value=0')
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await Settings.update({ 'editor.formatOnSave': true })
   await Main.openUri(filePath)
   const formatOnSave = await Command.execute('Preferences.get', 'editor.formatOnSave')

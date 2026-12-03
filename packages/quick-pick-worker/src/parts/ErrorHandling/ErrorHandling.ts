@@ -1,14 +1,11 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 
-export const handleError = async (error: any, notify = true, prefix = ''): Promise<void> => {
+export const handleError = async (error: unknown, notify = true, prefix = ''): Promise<void> => {
   console.error(error)
 }
 
-export const showErrorDialog = async (error: any): Promise<void> => {
-  const { code } = error
-  const { message } = error
-  const { stack } = error
-  const { name } = error
+export const showErrorDialog = async (error: unknown): Promise<void> => {
+  const { code, message, name, stack } = error as Readonly<{ code?: string; message?: string; name?: string; stack?: string }>
   const errorInfo = {
     code,
     message,

@@ -2,13 +2,14 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'quickpick.select-file'
 
+// Requires the integrated Quick Pick and workspace filesystem fixtures.
 export const skip = 1
 
-export const test: Test = async ({ FileSystem, QuickPick, Workspace }) => {
+export const test: Test = async ({ Editor, FileSystem, QuickPick, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/a.txt`, 'abc')
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await QuickPick.open()
   await QuickPick.setValue('a.txt')
 
@@ -17,5 +18,5 @@ export const test: Test = async ({ FileSystem, QuickPick, Workspace }) => {
 
   // assert
 
-  // TODO
+  await Editor.shouldHaveText('abc')
 }

@@ -6,7 +6,7 @@ export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main, Qu
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/a.txt`, 'abc\ndef')
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await Main.openUri(`${tmpDir}/a.txt`)
   await QuickPick.open()
   // eslint-disable-next-line sonarjs/no-hardcoded-ip

@@ -18,51 +18,51 @@ test('diffType is RenderValue', () => {
   expect(DiffValue.diffType).toBe(DiffType.RenderValue)
 })
 
-test('isEqual returns true when newState inputSource is User', () => {
-  const oldState = createQuickPickState('old value', InputSource.Script)
-  const newState = createQuickPickState('new value', InputSource.User)
-
-  expect(DiffValue.isEqual(oldState, newState)).toBe(true)
-})
-
-test('isEqual returns true when values are equal', () => {
-  const oldState = createQuickPickState('same value', InputSource.Script)
-  const newState = createQuickPickState('same value', InputSource.Script)
-
-  expect(DiffValue.isEqual(oldState, newState)).toBe(true)
-})
-
-test('isEqual returns true when values are equal and inputSource is User', () => {
-  const oldState = createQuickPickState('same value', InputSource.User)
-  const newState = createQuickPickState('same value', InputSource.User)
-
-  expect(DiffValue.isEqual(oldState, newState)).toBe(true)
-})
-
-test('isEqual returns false when values differ and inputSource is not User', () => {
-  const oldState = createQuickPickState('old value', InputSource.Script)
-  const newState = createQuickPickState('new value', InputSource.Script)
-
-  expect(DiffValue.isEqual(oldState, newState)).toBe(false)
-})
-
-test('isEqual returns true when newState inputSource is User even with different values', () => {
-  const oldState = createQuickPickState('old value', InputSource.Script)
-  const newState = createQuickPickState('completely different value', InputSource.User)
-
-  expect(DiffValue.isEqual(oldState, newState)).toBe(true)
-})
-
-test('isEqual returns true when both values are empty strings', () => {
-  const oldState = createQuickPickState('', InputSource.Script)
-  const newState = createQuickPickState('', InputSource.Script)
-
-  expect(DiffValue.isEqual(oldState, newState)).toBe(true)
-})
-
-test('isEqual returns true when newState inputSource is User and oldState value is empty', () => {
-  const oldState = createQuickPickState('', InputSource.Script)
-  const newState = createQuickPickState('new value', InputSource.User)
-
-  expect(DiffValue.isEqual(oldState, newState)).toBe(true)
+test.each([
+  {
+    expected: true,
+    name: 'isEqual returns true when newState inputSource is User',
+    newValue: ['new value', InputSource.User],
+    oldValue: ['old value', InputSource.Script],
+  },
+  {
+    expected: true,
+    name: 'isEqual returns true when values are equal',
+    newValue: ['same value', InputSource.Script],
+    oldValue: ['same value', InputSource.Script],
+  },
+  {
+    expected: true,
+    name: 'isEqual returns true when values are equal and inputSource is User',
+    newValue: ['same value', InputSource.User],
+    oldValue: ['same value', InputSource.User],
+  },
+  {
+    expected: false,
+    name: 'isEqual returns false when values differ and inputSource is not User',
+    newValue: ['new value', InputSource.Script],
+    oldValue: ['old value', InputSource.Script],
+  },
+  {
+    expected: true,
+    name: 'isEqual returns true when newState inputSource is User even with different values',
+    newValue: ['completely different value', InputSource.User],
+    oldValue: ['old value', InputSource.Script],
+  },
+  {
+    expected: true,
+    name: 'isEqual returns true when both values are empty strings',
+    newValue: ['', InputSource.Script],
+    oldValue: ['', InputSource.Script],
+  },
+  {
+    expected: true,
+    name: 'isEqual returns true when newState inputSource is User and oldState value is empty',
+    newValue: ['new value', InputSource.User],
+    oldValue: ['', InputSource.Script],
+  },
+] as const)('$name', ({ expected, newValue, oldValue }) => {
+  const oldState = createQuickPickState(oldValue[0], oldValue[1])
+  const newState = createQuickPickState(newValue[0], newValue[1])
+  expect(DiffValue.isEqual(oldState, newState)).toBe(expected)
 })

@@ -3,13 +3,16 @@ import { FileSearchWorker } from '@lvce-editor/rpc-registry'
 import * as SearchFile from '../src/parts/SearchFile/SearchFile.ts'
 
 test('searchFile forwards to file search worker', async () => {
-  const invocations: any[] = []
+  const invocations: unknown[] = []
   FileSearchWorker.set({
-    invoke(method: string, ...params: readonly unknown[]) {
+    dispose: async (): Promise<void> => {},
+    async invoke(method: string, ...params: readonly unknown[]) {
       invocations.push([method, ...params])
       return ['/test/file.txt']
     },
-  } as any)
+    invokeAndTransfer: async (): Promise<void> => {},
+    send: (): void => {},
+  })
 
   const items = await SearchFile.searchFile('/test', 'test', true, '')
 

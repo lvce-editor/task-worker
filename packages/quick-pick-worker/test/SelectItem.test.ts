@@ -6,11 +6,6 @@ import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefau
 import * as QuickPickEntryId from '../src/parts/QuickPickEntryId/QuickPickEntryId.ts'
 import { selectItem } from '../src/parts/SelectItem/SelectItem.ts'
 
-interface CommandItem extends ProtoVisibleItem {
-  readonly args?: readonly unknown[]
-  readonly id: string
-}
-
 test('selectItem returns state when label is not found', async () => {
   const items: ProtoVisibleItem[] = [
     {
@@ -54,7 +49,7 @@ test('selectItem calls selectIndex with correct index when label is found', asyn
       label: 'first',
       matches: [],
       uri: '',
-    } as CommandItem,
+    },
     {
       description: '',
       direntType: 1,
@@ -64,7 +59,7 @@ test('selectItem calls selectIndex with correct index when label is found', asyn
       label: 'second',
       matches: [],
       uri: '',
-    } as CommandItem,
+    },
     {
       description: '',
       direntType: 1,
@@ -74,7 +69,7 @@ test('selectItem calls selectIndex with correct index when label is found', asyn
       label: 'third',
       matches: [],
       uri: '',
-    } as CommandItem,
+    },
   ]
   const state: QuickPickState = {
     ...CreateDefaultState.createDefaultState(),

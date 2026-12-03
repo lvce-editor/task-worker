@@ -12,7 +12,7 @@ export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main, Qu
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/edge.txt`, '')
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await Main.openUri(`${tmpDir}/edge.txt`)
   await QuickPick.open()
   const quickPick = Locator('#QuickPick')

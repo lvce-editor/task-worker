@@ -14,7 +14,7 @@ export const showQuickInput = async ({
   waitUntil,
 }: QuickInputOptions): Promise<QuickInputResult> => {
   const customItemsId = CustomQuickPickItems.add(initialItems)
-  const picks: readonly any[] = []
+  const picks: readonly unknown[] = []
   try {
     const result = (await ApplicationRendererRpc.invoke(applicationId, 'QuickPick.showCustom', picks, {
       customItemsId,

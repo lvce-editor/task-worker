@@ -1,11 +1,12 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
+import type { CustomQuickPickOptions } from '../CustomQuickPickOptions/CustomQuickPickOptions.ts'
 import type { ProtoVisibleItem } from '../ProtoVisibleItem/ProtoVisibleItem.ts'
 import type { SelectPickResult } from '../SelectPickRresult/SelectPickResult.ts'
 import * as QuickPickCallbacks from '../QuickPickCallbacks/QuickPickCallbacks.ts'
 import { state } from '../QuickPickEntriesCustom/QuickPickEntriesCustomState.ts'
 import * as QuickPickReturnValue from '../QuickPickReturnValue/QuickPickReturnValue.ts'
 
-const getOptions = (args: readonly unknown[]): any => {
+const getOptions = (args: readonly unknown[]): CustomQuickPickOptions => {
   const last = args.at(-1)
   if (!last || typeof last !== 'object') {
     return {}

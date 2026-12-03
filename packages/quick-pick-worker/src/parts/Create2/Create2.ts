@@ -1,4 +1,5 @@
 import type { QuickPickState } from '../QuickPickState/QuickPickState.ts'
+import { getQuickPickProviderId } from '../GetQuickPickProviderId/GetQuickPickProviderId.ts'
 import * as InputSource from '../InputSource/InputSource.ts'
 import * as MinimumSliderSize from '../MinimumSliderSize/MinimumSliderSize.ts'
 import * as QuickPickOpenState from '../QuickPickOpenState/QuickPickOpenState.ts'
@@ -14,7 +15,7 @@ export const create = (
   width: number,
   height: number,
   platform: number,
-  args: any,
+  args: readonly unknown[],
   _renderAllItems: boolean,
   workspaceUri: string,
   assetDir: string,
@@ -51,6 +52,7 @@ export const create = (
     inputSource: InputSource.User,
     placeholder: '',
     platform,
+    providerId: getQuickPickProviderId(uri),
     value: '',
   }
   QuickPickStates.set(uid, state, state)

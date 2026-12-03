@@ -5,7 +5,7 @@ export interface QuickInputOptions {
   readonly initialItems?: readonly unknown[]
   readonly initialValue?: string
   readonly placeholder?: string
-  readonly render?: any
+  readonly render?: unknown
   readonly type?: 'text' | 'select'
   readonly waitUntil?: 'visible' | 'finished'
 }

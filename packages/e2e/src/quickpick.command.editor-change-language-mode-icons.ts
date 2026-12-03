@@ -9,7 +9,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, IconTheme, Loc
     { content: '<root>value</root>', uri: `${tmpDir}/xml.txt` },
     { content: 'name: value', uri: `${tmpDir}/yaml.txt` },
   ])
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await Main.openUri(`${tmpDir}/xml.txt`)
   await IconTheme.setIconTheme('test-scroll-icons')
 

@@ -13,7 +13,7 @@ test('getPicks returns unique contributed language ids sorted by id', async () =
     ],
   })
 
-  const result = await getPicks('', undefined, {
+  const result = await getPicks({
     assetDir: '/assets',
     platform: 1,
   })
@@ -56,7 +56,7 @@ test('getPicks uses a contributed file name for the icon', async () => {
     'Extensions.getLanguages': () => [{ extensions: ['.dockerfile'], fileNames: ['Dockerfile'], id: 'dockerfile' }],
   })
 
-  const result = await getPicks('')
+  const result = await getPicks()
 
   expect(result[0]).toMatchObject({
     direntType: 7,
@@ -72,7 +72,7 @@ test('getPicks omits the file icon request when a language has no file name', as
     'Extensions.getLanguages': () => [{ id: 'custom' }],
   })
 
-  const result = await getPicks('')
+  const result = await getPicks()
 
   expect(result[0]).toMatchObject({
     direntType: 0,
@@ -88,6 +88,6 @@ test('getPicks returns an empty array when no languages are contributed', async 
     'Extensions.getLanguages': () => [],
   })
 
-  await expect(getPicks('')).resolves.toEqual([])
+  await expect(getPicks()).resolves.toEqual([])
   expect(mockRpc.invocations).toEqual([['Extensions.getLanguages', 0, '']])
 })

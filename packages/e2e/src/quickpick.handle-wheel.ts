@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'quickpick.handle-wheel'
 
+// Requires the renderer integration for the Quick Pick actions in this scenario.
 export const skip = 1
 
 export const test: Test = async ({ Command, expect, Locator, QuickPick }) => {

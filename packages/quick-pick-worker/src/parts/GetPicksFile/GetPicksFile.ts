@@ -77,7 +77,7 @@ export const getPicks = async (searchValue: string): Promise<readonly ProtoVisib
   let files: readonly string[]
   if (isFileList(response)) {
     files = response
-  } else if (response.matchesCache && cached) {
+  } else if (cached && response.matchesCache) {
     files = cached.results
   } else {
     files = response.results

@@ -1,16 +1,16 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
+import type { QuickPickCommand } from '../QuickPickCommand/QuickPickCommand.ts'
 
 interface MenuEntriesState {
-  menuEntries: readonly unknown[]
+  menuEntries: readonly QuickPickCommand[]
 }
 
 const state: MenuEntriesState = {
   menuEntries: [],
 }
 
-export const getAll = async (): Promise<readonly unknown[]> => {
+export const getAll = async (): Promise<readonly QuickPickCommand[]> => {
   try {
-    // @ts-ignore
     const entries = await RendererWorker.invoke('Layout.getAllQuickPickMenuEntries')
     return entries || []
   } catch {
@@ -19,7 +19,7 @@ export const getAll = async (): Promise<readonly unknown[]> => {
   return state.menuEntries
 }
 
-export const add = (menuEntries: readonly unknown[]): void => {
+export const add = (menuEntries: readonly QuickPickCommand[]): void => {
   state.menuEntries = [...state.menuEntries, ...menuEntries]
 }
 

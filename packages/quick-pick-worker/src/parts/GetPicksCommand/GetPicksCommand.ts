@@ -1,5 +1,6 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { ProtoVisibleItem } from '../ProtoVisibleItem/ProtoVisibleItem.ts'
+import type { QuickPickCommand } from '../QuickPickCommand/QuickPickCommand.ts'
 import * as CollectWarnings from '../CollectWarnings/CollectWarnings.ts'
 import * as ErrorHandling from '../ErrorHandling/ErrorHandling.ts'
 import * as MenuEntriesState from '../MenuEntriesState/MenuEntriesState.ts'
@@ -10,20 +11,20 @@ const changeLanguageModePick = {
 }
 
 // TODO combine Ajax with cache (specify strategy: cacheFirst, networkFirst)
-const getBuiltinPicks = async (): Promise<readonly unknown[]> => {
+const getBuiltinPicks = async (): Promise<readonly QuickPickCommand[]> => {
   const builtinPicks = await MenuEntriesState.getAll()
   return [...builtinPicks, changeLanguageModePick]
 }
 
-const prefixIdWithExt = (item: any): any => {
+const prefixIdWithExt = (item: QuickPickCommand): QuickPickCommand => {
   return {
     ...item,
     id: `ext.${item.id}`,
-    label: item.label || item.id,
+    label: (item.label || item.id) as string,
   }
 }
 
-const getExtensionPicks = async (assetDir: string, platform: number, applicationId?: string): Promise<readonly unknown[]> => {
+const getExtensionPicks = async (assetDir: string, platform: number, applicationId?: string): Promise<readonly QuickPickCommand[]> => {
   try {
     // TODO
     // Assert.string(assetDir)
@@ -49,27 +50,24 @@ const getExtensionPicks = async (assetDir: string, platform: number, application
   }
 }
 
-const toProtoVisibleItem = (item: any): ProtoVisibleItem => {
+const toProtoVisibleItem = (item: QuickPickCommand): ProtoVisibleItem => {
   const pick: ProtoVisibleItem = {
-    // @ts-ignore
-    args: item.args,
+    args: item.args as readonly unknown[] | undefined,
     description: '',
     direntType: 0,
     fileIcon: '',
     icon: '',
-    // @ts-ignore
     id: item.id,
     label: item.label,
     matches: [],
     uri: '',
   }
-  // @ts-ignore
   return pick
 }
 
 export const getPicks = async (
   value: string,
-  args: any,
+  args: readonly unknown[],
   { applicationId, assetDir = '', platform = 0 }: { assetDir?: string; platform?: number; applicationId?: string } = {},
 ): Promise<readonly ProtoVisibleItem[]> => {
   // TODO get picks in parallel
