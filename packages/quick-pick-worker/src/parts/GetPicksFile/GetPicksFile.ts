@@ -68,7 +68,7 @@ export const getPicks = async (searchValue: string): Promise<readonly ProtoVisib
   }
   let cacheEnabled = false
   try {
-    cacheEnabled = (await RendererWorker.invoke('Preferences.get', 'quickPick.cache')) !== false
+    cacheEnabled = (await RendererWorker.getPreference('quickPick.cache')) !== false
   } catch {
     // If preferences are unavailable, preserve the existing uncached search behavior.
   }

@@ -28,6 +28,6 @@ const uniq = (array: readonly string[]): readonly string[] => {
 }
 
 export const getRecentlyOpened = async (): Promise<readonly string[]> => {
-  const recentlyOpened = (await RendererWorker.invoke(/* RecentlyOpened.getRecentlyOpened */ 'RecentlyOpened.getRecentlyOpened')) as readonly string[]
+  const recentlyOpened = await RendererWorker.getRecentlyOpened()
   return uniq(recentlyOpened)
 }
