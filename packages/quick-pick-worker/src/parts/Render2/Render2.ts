@@ -1,7 +1,7 @@
 import { ViewletCommand } from '@lvce-editor/constants'
+import { RendererProcess } from '@lvce-editor/rpc-registry'
 import * as ApplyRender from '../ApplyRender/ApplyRender.ts'
 import * as QuickPickStates from '../QuickPickStates/QuickPickStates.ts'
-import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
 const isFocusContextCommand = (command: unknown): boolean => {
   return Array.isArray(command) && command[0] === ViewletCommand.SetFocusContext

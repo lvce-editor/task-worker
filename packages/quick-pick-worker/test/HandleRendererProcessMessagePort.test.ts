@@ -1,8 +1,7 @@
 import { expect, jest, test } from '@jest/globals'
 import { createMockRpc, PlainMessagePortRpcParent } from '@lvce-editor/rpc'
-import { RendererProcess as RendererProcessRegistry, RendererWorker } from '@lvce-editor/rpc-registry'
+import { RendererProcess as RendererProcessRegistry, RendererWorker, RendererProcess } from '@lvce-editor/rpc-registry'
 import { handleRendererProcessMessagePort } from '../src/parts/HandleRendererProcessMessagePort/HandleRendererProcessMessagePort.ts'
-import * as RendererProcess from '../src/parts/RendererProcess/RendererProcess.ts'
 
 test('connects the view directly to the renderer process', async () => {
   const queueCommands = jest.fn((_uid: number, _commands: readonly unknown[]) => 31)
