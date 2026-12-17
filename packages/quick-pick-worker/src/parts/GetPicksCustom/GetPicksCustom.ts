@@ -32,11 +32,11 @@ export const getPicks = async (searchValue: string, args: readonly unknown[]): P
   let items: readonly unknown[]
   if (options?.mode === 'quickInput') {
     items =
-      searchValue === '' && options?.customItemsId
+      searchValue === '' && options.customItemsId
         ? CustomQuickPickItems.get(options.customItemsId)
         : ((await ExtensionHostWorker.invoke('ExtensionHostQuickPick.renderQuickInput', options.quickInputId, searchValue)) as readonly unknown[])
   } else {
-    items = options?.customItemsId ? CustomQuickPickItems.get(options.customItemsId) : (args[1] as readonly unknown[]) || []
+    items = options?.customItemsId ? CustomQuickPickItems.get(options.customItemsId) : (args[1] as readonly unknown[] | undefined) || []
   }
   const mapped = items.map((item) => toProtoVisibleItem(item as Parameters<typeof toProtoVisibleItem>[0]))
   return mapped

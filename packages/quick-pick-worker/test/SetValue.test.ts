@@ -1,4 +1,4 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { QuickPickState } from '../src/parts/QuickPickState/QuickPickState.ts'
 import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
@@ -8,6 +8,10 @@ import * as QuickPickEntryId from '../src/parts/QuickPickEntryId/QuickPickEntryI
 import * as QuickPickEntryUri from '../src/parts/QuickPickEntryUri/QuickPickEntryUri.ts'
 import * as QuickPickStates from '../src/parts/QuickPickStates/QuickPickStates.ts'
 import * as SetValue from '../src/parts/SetValue/SetValue.ts'
+
+beforeEach(() => {
+  QuickPickStates.clear()
+})
 
 test('returns same state when value is unchanged', async () => {
   using mockRpc = RendererWorker.registerMockRpc({})

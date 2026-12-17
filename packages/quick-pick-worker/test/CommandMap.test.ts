@@ -1,10 +1,14 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import { commandMap } from '../src/parts/CommandMap/CommandMap.ts'
 import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as InputSource from '../src/parts/InputSource/InputSource.ts'
 import * as QuickPickEntryId from '../src/parts/QuickPickEntryId/QuickPickEntryId.ts'
 import * as QuickPickStates from '../src/parts/QuickPickStates/QuickPickStates.ts'
+
+beforeEach(() => {
+  QuickPickStates.clear()
+})
 
 test('close command closes the quick pick for its uid', async () => {
   using mockRpc = RendererWorker.registerMockRpc({

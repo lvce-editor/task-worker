@@ -9,13 +9,14 @@ export const set = (newRpc: Rpc): void => {
 }
 
 export const invoke = (method: string, ...args: readonly unknown[]): Promise<unknown> => {
-  return state.rpc!.invoke(method, ...args) as Promise<unknown>
+  const { rpc } = state
+  return rpc!.invoke(method, ...args) as Promise<unknown>
 }
 
 export const registerMockRpc = (
   commandMap: Readonly<Record<string, (...args: never[]) => unknown>>,
 ): { invocations: unknown[][]; [Symbol.dispose]: () => void } => {
-  const oldRpc = state.rpc
+  const { rpc: oldRpc } = state
   const invocations: unknown[][] = []
   state.rpc = {
     invoke(command: string, ...args: readonly unknown[]): unknown {

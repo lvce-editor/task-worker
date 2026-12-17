@@ -31,5 +31,6 @@ export const test: Test = async ({ Editor, expect, FileSystem, Locator, Main, Qu
     await expect(quickPick).toBeHidden()
     await expect(editorRows).toHaveText(fileContent)
     await Main.closeActiveEditor()
+    await expect(editorRows).toBeHidden()
   }
 }

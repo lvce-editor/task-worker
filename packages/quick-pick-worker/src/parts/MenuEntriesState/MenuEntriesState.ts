@@ -16,11 +16,13 @@ export const getAll = async (): Promise<readonly QuickPickCommand[]> => {
   } catch {
     // ignore
   }
-  return state.menuEntries
+  const { menuEntries } = state
+  return menuEntries
 }
 
 export const add = (menuEntries: readonly QuickPickCommand[]): void => {
-  state.menuEntries = [...state.menuEntries, ...menuEntries]
+  const { menuEntries: existingMenuEntries } = state
+  state.menuEntries = [...existingMenuEntries, ...menuEntries]
 }
 
 export const clear = (): void => {

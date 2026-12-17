@@ -16,7 +16,7 @@ const getCancelResult = (args: readonly unknown[]): unknown => {
 }
 
 export const handleBlur = async (state: QuickPickState): Promise<QuickPickState> => {
-  const { args, providerId } = state
+  const { args, providerId, uid } = state
   if (providerId === QuickPickEntryId.Custom) {
     const options = args.at(-1) as CustomQuickPickOptions | undefined
     if (!options?.executeItemCommand) {
@@ -24,6 +24,6 @@ export const handleBlur = async (state: QuickPickState): Promise<QuickPickState>
       await RendererWorker.invoke('QuickPick.executeCallback', resolveId, getCancelResult(args))
     }
   }
-  await CloseWidget.closeWidget(state.uid)
+  await CloseWidget.closeWidget(uid)
   return state
 }

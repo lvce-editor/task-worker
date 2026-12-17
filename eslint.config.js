@@ -39,6 +39,8 @@ export default defineConfig([
       'virtual-dom/no-inline-event-handlers': 'off',
       'virtual-dom/prefer-constants': 'off',
       'virtual-dom/prefer-merge-class-names': 'off',
+      // Tests build state fixtures and assert individual fields.
+      'virtual-dom/prefer-state-destructuring': 'off',
     },
   },
 ])

@@ -7,18 +7,19 @@ import * as GetQuickPickVirtualDom from '../GetQuickPickVirtualDom/GetQuickPickV
 import * as IsTextInput from '../IsTextInput/IsTextInput.ts'
 
 export const renderItemsDom = (state: QuickPickState): readonly VirtualDomNode[] => {
-  if (state.initial) {
+  const { args, initial, placeholder, providerId, value } = state
+  if (initial) {
     return []
   }
   const { scrollBarHeight, scrollBarTop, visibleItems } = CreateQuickPickViewModel.createQuickPickViewModel(state, state)
-  const inputAriaLabel = GetQuickPickInputAriaLabel.getQuickPickInputAriaLabel(state.providerId, state.value, state.placeholder)
+  const inputAriaLabel = GetQuickPickInputAriaLabel.getQuickPickInputAriaLabel(providerId, value, placeholder)
   return GetQuickPickVirtualDom.getQuickPickVirtualDom(
     visibleItems,
     scrollBarHeight,
     scrollBarTop,
-    state.placeholder,
+    placeholder,
     inputAriaLabel,
-    IsTextInput.isTextInput(state.args),
+    IsTextInput.isTextInput(args),
   )
 }
 

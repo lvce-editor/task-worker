@@ -1,4 +1,3 @@
-/* eslint-disable virtual-dom/no-raw-text-children -- Quick pick options use a type field but are not virtual DOM nodes. */
 import { expect, test } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefaultState.ts'

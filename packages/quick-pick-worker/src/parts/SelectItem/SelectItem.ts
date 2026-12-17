@@ -5,7 +5,8 @@ import { selectIndex } from '../SelectIndex/SelectIndex.ts'
 
 export const selectItem = async (state: QuickPickState, label: string): Promise<QuickPickState> => {
   Assert.string(label)
-  const index = FindLabelIndex.findLabelIndex(state.items, label)
+  const { items } = state
+  const index = FindLabelIndex.findLabelIndex(items, label)
   if (index === -1) {
     return state
   }

@@ -11,6 +11,7 @@ export const test: Test = async ({ Command, expect, Locator, QuickPick }) => {
   await QuickPick.setValue('> About')
 
   // act
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('QuickPick.selectCurrentIndex')
 
   // assert

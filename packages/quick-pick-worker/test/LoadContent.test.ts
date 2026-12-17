@@ -12,6 +12,7 @@ import { waitUntilVisible } from '../src/parts/QuickPickVisibleCallbacks/QuickPi
 const testState: { consoleErrorSpy?: ReturnType<typeof jest.spyOn> } = {}
 
 beforeEach(() => {
+  QuickPickStates.clear()
   testState.consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
 })
 

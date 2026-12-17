@@ -17,7 +17,7 @@ const getCancelResult = (args: readonly unknown[]): unknown => {
 }
 
 export const close = async (state: QuickPickState): Promise<QuickPickState> => {
-  const { args, providerId } = state
+  const { args, providerId, uid } = state
   if (providerId === QuickPickEntryId.Custom) {
     const options = args.at(-1) as CustomQuickPickOptions | undefined
     if (!options?.executeItemCommand) {
@@ -33,6 +33,6 @@ export const close = async (state: QuickPickState): Promise<QuickPickState> => {
       }
     }
   }
-  await CloseWidget.closeWidget(state.uid)
+  await CloseWidget.closeWidget(uid)
   return state
 }
