@@ -21,6 +21,7 @@ export const test: Test = async ({ Command, expect, Locator, QuickPick }) => {
   await QuickPick.setValue('Ada')
   await expect(input).toHaveValue('Ada')
   await expect(status).toHaveCount(0)
-  await QuickPick.selectCurrentIndex()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('QuickPick.selectCurrentIndex')
   await expect(quickPick).toBeHidden()
 }

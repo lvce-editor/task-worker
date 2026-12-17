@@ -2,13 +2,16 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'quickpick.open-recent-remote-ssh'
 
-export const test: Test = async ({ Command, expect, Extension, IconTheme, Locator, QuickPick, RecentlyOpened }) => {
+export const test: Test = async ({ Command, expect, Extension, IconTheme, Locator, QuickPick }) => {
   await Extension.addWebExtension(import.meta.resolve('../extension'))
-  await RecentlyOpened.clear()
-  await RecentlyOpened.add('remote-ssh://89.167.102.168/home/simon/Documents/levivilet/lvce-editor')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('RecentlyOpened.clearRecentlyOpened')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('RecentlyOpened.addToRecentlyOpened', 'remote-ssh://89.167.102.168/home/simon/Documents/levivilet/lvce-editor')
   await IconTheme.setIconTheme('test-scroll-icons')
 
-  await QuickPick.showRecent()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('QuickPick.showRecent')
 
   const label = Locator('.QuickPickItemLabel').nth(0)
   const description = Locator('.QuickPickItemDescription').nth(0)

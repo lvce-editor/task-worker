@@ -5,11 +5,15 @@ export const skip = 1
 
 export const name = 'quickpick.open-recent-remove'
 
-export const test: Test = async ({ Command, expect, Locator, QuickPick, RecentlyOpened }) => {
-  await RecentlyOpened.clear()
-  await RecentlyOpened.add('remote-ssh://one.example/test/one')
-  await RecentlyOpened.add('remote-ssh://two.example/test/two')
-  await QuickPick.showRecent()
+export const test: Test = async ({ Command, expect, Locator }) => {
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('RecentlyOpened.clearRecentlyOpened')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('RecentlyOpened.addToRecentlyOpened', 'remote-ssh://one.example/test/one')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('RecentlyOpened.addToRecentlyOpened', 'remote-ssh://two.example/test/two')
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  await Command.execute('QuickPick.showRecent')
 
   const items = Locator('.QuickPickItem')
   const firstItem = items.nth(0)
@@ -32,7 +36,8 @@ export const test: Test = async ({ Command, expect, Locator, QuickPick, Recently
   const remainingItem = items.nth(0)
   const remainingLabel = remainingItem.locator('.QuickPickItemLabel')
   await expect(remainingLabel).toHaveText('two')
-  const recentlyOpened = await RecentlyOpened.get()
+  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
+  const recentlyOpened = await Command.execute('RecentlyOpened.getRecentlyOpened')
   if (JSON.stringify(recentlyOpened) !== JSON.stringify(['remote-ssh://two.example/test/two'])) {
     throw new Error(`Unexpected recently opened entries: ${JSON.stringify(recentlyOpened)}`)
   }
