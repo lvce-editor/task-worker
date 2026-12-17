@@ -5,11 +5,11 @@ export const skip = 1
 
 export const name = 'quickpick.open-recent-remove'
 
-export const test: Test = async ({ Command, expect, Locator }) => {
-  await Command.execute('RecentlyOpened.clearRecentlyOpened')
-  await Command.execute('RecentlyOpened.addToRecentlyOpened', 'remote-ssh://one.example/test/one')
-  await Command.execute('RecentlyOpened.addToRecentlyOpened', 'remote-ssh://two.example/test/two')
-  await Command.execute('QuickPick.showRecent')
+export const test: Test = async ({ Command, expect, Locator, QuickPick, RecentlyOpened }) => {
+  await RecentlyOpened.clear()
+  await RecentlyOpened.add('remote-ssh://one.example/test/one')
+  await RecentlyOpened.add('remote-ssh://two.example/test/two')
+  await QuickPick.showRecent()
 
   const items = Locator('.QuickPickItem')
   const firstItem = items.nth(0)
@@ -32,7 +32,7 @@ export const test: Test = async ({ Command, expect, Locator }) => {
   const remainingItem = items.nth(0)
   const remainingLabel = remainingItem.locator('.QuickPickItemLabel')
   await expect(remainingLabel).toHaveText('two')
-  const recentlyOpened = await Command.execute('RecentlyOpened.getRecentlyOpened')
+  const recentlyOpened = await RecentlyOpened.get()
   if (JSON.stringify(recentlyOpened) !== JSON.stringify(['remote-ssh://two.example/test/two'])) {
     throw new Error(`Unexpected recently opened entries: ${JSON.stringify(recentlyOpened)}`)
   }

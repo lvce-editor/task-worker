@@ -21,6 +21,6 @@ export const test: Test = async ({ Command, expect, Locator, QuickPick }) => {
   await QuickPick.setValue('Ada')
   await expect(input).toHaveValue('Ada')
   await expect(status).toHaveCount(0)
-  await Command.execute('QuickPick.selectCurrentIndex')
+  await QuickPick.selectCurrentIndex()
   await expect(quickPick).toBeHidden()
 }
