@@ -14,6 +14,7 @@ test('renderEventListeners passes the remove button uri to the click handler', (
   const eventListeners = renderEventListeners()
   expect(eventListeners).toContainEqual({
     name: 'handlePointerDown',
+    // eslint-disable-next-line virtual-dom/no-shared-event-listener-handlers -- asserts the listener mapping that renderEventListeners actually returns
     params: ['handleClickAt', 'event.clientX', 'event.clientY', 'event.target.dataset.uri'],
     preventDefault: true,
   })
@@ -23,6 +24,7 @@ test('renderEventListeners isolates scrollbar pointer events from item selection
   const eventListeners = renderEventListeners()
   expect(eventListeners).toContainEqual({
     name: 'handleScrollbarPointerDown',
+    // eslint-disable-next-line virtual-dom/no-shared-event-listener-handlers -- asserts the listener mapping that renderEventListeners actually returns
     params: ['handleScrollBarPointerDown', 'event.clientY', 'event.pointerId'],
     preventDefault: true,
     stopPropagation: true,

@@ -9,8 +9,8 @@ export const handleInputWithContext = async (
   cursorOffset: number,
   inputSource = InputSource.Script,
 ): Promise<void> => {
-  const state = context.getState()
-  if (state.value !== newValue) {
+  const { value } = context.getState()
+  if (value !== newValue) {
     await SetValue.setValueWithContext(context, newValue)
   }
   await context.updateState((latestState) => {
@@ -32,7 +32,8 @@ export const handleInput = async (
   cursorOffset: number,
   inputSource = InputSource.Script,
 ): Promise<QuickPickState> => {
-  if (state.value === newValue) {
+  const { value } = state
+  if (value === newValue) {
     return {
       ...state,
       cursorOffset,

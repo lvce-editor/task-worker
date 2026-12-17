@@ -71,18 +71,20 @@ const getScrollBarHeight = (state: QuickPickState): number => {
 }
 
 const getScrollBarTop = (state: QuickPickState, scrollBarHeight: number): number => {
-  const scrollBarSize = state.height - state.headerHeight
-  return ScrollBarFunctions.getScrollBarY(state.deltaY, state.finalDeltaY, scrollBarSize, scrollBarHeight)
+  const { deltaY, finalDeltaY, headerHeight, height } = state
+  const scrollBarSize = height - headerHeight
+  return ScrollBarFunctions.getScrollBarY(deltaY, finalDeltaY, scrollBarSize, scrollBarHeight)
 }
 
 const getRelativePointerY = (state: QuickPickState, clientY: number): number => {
-  return clientY - state.top - state.headerHeight
+  const { headerHeight, top } = state
+  return clientY - top - headerHeight
 }
 
 export const setDeltaY = async (state: QuickPickState, deltaY: number, force = false): Promise<QuickPickState> => {
   Assert.object(state)
   Assert.number(deltaY)
-  const { headerHeight, height, itemHeight, items } = state
+  const { deltaY: currentDeltaY, fileIconCache: currentFileIconCache, headerHeight, height, itemHeight, items } = state
   const listHeight = getListHeight(height, headerHeight)
   const itemsLength = items.length
   const finalDeltaY = itemsLength * itemHeight - listHeight
@@ -91,16 +93,17 @@ export const setDeltaY = async (state: QuickPickState, deltaY: number, force = f
   } else if (deltaY > finalDeltaY) {
     deltaY = Math.max(finalDeltaY, 0)
   }
-  if (!force && state.deltaY === deltaY) {
+  if (!force && currentDeltaY === deltaY) {
     return state
   }
   const minLineY = Math.round(deltaY / itemHeight)
   const maxLineY = minLineY + Math.round(listHeight / itemHeight)
   Assert.number(minLineY)
   Assert.number(maxLineY)
-  const fileIconCache = force ? {} : state.fileIconCache
+  const fileIconCache = force ? {} : currentFileIconCache
   const { icons, newFileIconCache } = await GetQuickPickFileIcons.getQuickPickFileIcons(items.slice(minLineY, maxLineY), fileIconCache)
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- wrapCommand applies the returned state; icon loading does not change other fields
     ...state,
     deltaY,
     fileIconCache: newFileIconCache,
@@ -114,7 +117,8 @@ export const handleWheel = async (state: QuickPickState, deltaMode: number, delt
   Assert.object(state)
   Assert.number(deltaMode)
   Assert.number(deltaY)
-  return setDeltaY(state, state.deltaY + deltaY)
+  const { deltaY: currentDeltaY } = state
+  return setDeltaY(state, currentDeltaY + deltaY)
 }
 
 export const handleScrollBarPointerDown = async (state: QuickPickState, clientY: number, pointerId: number): Promise<QuickPickState> => {
@@ -141,22 +145,24 @@ export const handleScrollBarPointerMove = async (state: QuickPickState, clientY:
   Assert.object(state)
   Assert.number(clientY)
   Assert.number(pointerId)
-  if (!state.scrollBarActive || state.scrollBarPointerId !== pointerId) {
+  const { finalDeltaY, headerHeight, height, scrollBarActive, scrollBarPointerId, scrollBarPointerOffsetY } = state
+  if (!scrollBarActive || scrollBarPointerId !== pointerId) {
     return state
   }
   const scrollBarHeight = getScrollBarHeight(state)
-  const scrollBarSize = state.height - state.headerHeight
+  const scrollBarSize = height - headerHeight
   const maxScrollBarTop = Math.max(scrollBarSize - scrollBarHeight, 0)
-  const relativePointerY = getRelativePointerY(state, clientY) - state.scrollBarPointerOffsetY
+  const relativePointerY = getRelativePointerY(state, clientY) - scrollBarPointerOffsetY
   const scrollBarTop = clamp(relativePointerY, maxScrollBarTop)
-  const deltaY = Math.round(ScrollBarFunctions.getDeltaY(scrollBarTop, state.finalDeltaY, scrollBarSize, scrollBarHeight))
+  const deltaY = Math.round(ScrollBarFunctions.getDeltaY(scrollBarTop, finalDeltaY, scrollBarSize, scrollBarHeight))
   return setDeltaY(state, deltaY)
 }
 
 export const handleScrollBarPointerUp = (state: QuickPickState, pointerId: number): QuickPickState => {
   Assert.object(state)
   Assert.number(pointerId)
-  if (!state.scrollBarActive || state.scrollBarPointerId !== pointerId) {
+  const { scrollBarActive, scrollBarPointerId } = state
+  if (!scrollBarActive || scrollBarPointerId !== pointerId) {
     return state
   }
   return {

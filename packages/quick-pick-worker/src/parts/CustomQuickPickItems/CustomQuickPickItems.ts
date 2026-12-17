@@ -6,14 +6,17 @@ const idState = {
 
 export const add = (items: readonly unknown[]): number => {
   const nextId = ++idState.value
-  state.items[nextId] = items
+  const { items: itemsById } = state
+  itemsById[nextId] = items
   return nextId
 }
 
 export const get = (id: number): readonly unknown[] => {
-  return state.items[id] || []
+  const { items: itemsById } = state
+  return itemsById[id] || []
 }
 
 export const remove = (id: number): void => {
-  delete state.items[id]
+  const { items: itemsById } = state
+  delete itemsById[id]
 }

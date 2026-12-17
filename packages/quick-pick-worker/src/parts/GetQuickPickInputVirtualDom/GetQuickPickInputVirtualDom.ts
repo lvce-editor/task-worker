@@ -6,17 +6,19 @@ import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEven
 import * as InputName from '../InputName/InputName.ts'
 import * as QuickPickStrings from '../QuickPickStrings/QuickPickStrings.ts'
 
+const inputWrapperNode: VirtualDomNode = {
+  childCount: 1,
+  className: ClassNames.QuickPickInputWrapper,
+  type: VirtualDomElements.Div,
+}
+
 export const getQuickPickInputVirtualDom = (
   placeholder = '',
   ariaLabel = QuickPickStrings.typeNameofCommandToRun(),
   textInput = false,
 ): readonly VirtualDomNode[] => {
   return [
-    {
-      childCount: 1,
-      className: ClassNames.QuickPickInputWrapper,
-      type: VirtualDomElements.Div,
-    },
+    inputWrapperNode,
     {
       ...(!textInput && { ariaAutoComplete: 'list', ariaExpanded: true, role: AriaRoles.ComboBox }),
       ariaLabel: ariaLabel,

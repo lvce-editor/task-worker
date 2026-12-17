@@ -29,6 +29,12 @@ const getRootNodeCount = (nodes: readonly VirtualDomNode[]): number => {
   return count
 }
 
+const quickPickClassName = MergeClassNames.mergeClassNames(ClassNames.Viewlet, ClassNames.QuickPick)
+
+const quickPickItemsClassName = MergeClassNames.mergeClassNames(ClassNames.List, ClassNames.ContainContent, ClassNames.QuickPickItems)
+
+const listItemsClassName = MergeClassNames.mergeClassNames(ClassNames.ListItems, ClassNames.ContainContent)
+
 export const getQuickPickVirtualDom = (
   visibleItems: readonly VisibleItem[],
   scrollBarHeight: number,
@@ -43,7 +49,7 @@ export const getQuickPickVirtualDom = (
       {
         ariaLabel: quickOpen,
         childCount: 1,
-        className: MergeClassNames.mergeClassNames(ClassNames.Viewlet, ClassNames.QuickPick),
+        className: quickPickClassName,
         id: DomId.QuickPick,
         type: VirtualDomElements.Div,
       },
@@ -57,7 +63,7 @@ export const getQuickPickVirtualDom = (
     {
       ariaLabel: quickOpen,
       childCount: 2,
-      className: MergeClassNames.mergeClassNames(ClassNames.Viewlet, ClassNames.QuickPick),
+      className: quickPickClassName,
       id: DomId.QuickPick,
       type: VirtualDomElements.Div,
     },
@@ -65,7 +71,7 @@ export const getQuickPickVirtualDom = (
     {
       ariaActivedescendant: DomId.QuickPickItemActive,
       childCount: shouldShowScrollbar ? 2 : 1,
-      className: MergeClassNames.mergeClassNames(ClassNames.List, ClassNames.ContainContent, ClassNames.QuickPickItems),
+      className: quickPickItemsClassName,
       id: DomId.QuickPickItems,
       onPointerDown: DomEventListenerFunctions.HandlePointerDown,
       onWheel: DomEventListenerFunctions.HandleWheel,
@@ -74,7 +80,7 @@ export const getQuickPickVirtualDom = (
     },
     {
       childCount: listItemsChildCount,
-      className: MergeClassNames.mergeClassNames(ClassNames.ListItems, ClassNames.ContainContent),
+      className: listItemsClassName,
       type: VirtualDomElements.Div,
     },
     ...quickPickItemsDom,

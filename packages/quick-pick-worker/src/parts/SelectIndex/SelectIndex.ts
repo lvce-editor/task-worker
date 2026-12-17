@@ -37,7 +37,7 @@ const shouldCloseBeforeSelect = (subId: number, pick: ProtoVisibleItem): boolean
 }
 
 export const selectIndex = async (state: QuickPickState, index: number, button = /* left */ 0): Promise<QuickPickState> => {
-  const { items, minLineY, providerId, value } = state
+  const { applicationId, items, minLineY, providerId, uid, value } = state
   const actualIndex = index + minLineY
   const prefix = GetQuickPickPrefix.getQuickPickPrefix(value)
   const subId = GetQuickPickSubProviderId.getQuickPickSubProviderId(providerId, prefix)
@@ -47,8 +47,8 @@ export const selectIndex = async (state: QuickPickState, index: number, button =
   }
   const fn = QuickPickEntries.getSelect(subId)
   if (shouldCloseBeforeSelect(subId, pick)) {
-    await CloseWidget.closeWidget(state.uid)
-    void fn(pick, value, state.applicationId)
+    await CloseWidget.closeWidget(uid)
+    void fn(pick, value, applicationId)
     return state
   }
   // Restore the editor focus before a builtin command opens or focuses another view.
@@ -60,16 +60,16 @@ export const selectIndex = async (state: QuickPickState, index: number, button =
     commandId !== 'QuickPick.showColorTheme' &&
     commandId !== 'QuickPick.changeLanguageMode'
   if (closeBeforeBuiltin) {
-    await CloseWidget.closeWidget(state.uid)
+    await CloseWidget.closeWidget(uid)
   }
-  const selectPickResult = await fn(pick, value, state.applicationId)
+  const selectPickResult = await fn(pick, value, applicationId)
   Assert.object(selectPickResult)
   Assert.string(selectPickResult.command)
   const { command } = selectPickResult
   switch (command) {
     case QuickPickReturnValue.Hide:
       if (!closeBeforeBuiltin) {
-        await CloseWidget.closeWidget(state.uid)
+        await CloseWidget.closeWidget(uid)
       }
       if (selectPickResult.itemCommand) {
         await RendererWorker.invoke(selectPickResult.itemCommand, ...(selectPickResult.itemCommandArgs || []))
@@ -77,6 +77,7 @@ export const selectIndex = async (state: QuickPickState, index: number, button =
       return state
     case QuickPickReturnValue.OpenColorTheme:
       return LoadContent.loadContent({
+        // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- loads the next picker from this snapshot; wrapCommand drops results from older generations
         ...state,
         args: [],
         uri: QuickPickEntryUri.ColorTheme,
@@ -84,6 +85,7 @@ export const selectIndex = async (state: QuickPickState, index: number, button =
       })
     case QuickPickReturnValue.OpenLanguageMode:
       return LoadContent.loadContent({
+        // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- loads the next picker from this snapshot; wrapCommand drops results from older generations
         ...state,
         args: [],
         uri: QuickPickEntryUri.LanguageMode,

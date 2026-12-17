@@ -49,4 +49,8 @@ export const test: Test = async ({ expect, FileSystem, Locator, QuickPick, Works
 
   // act
   await QuickPick.setValue('')
+
+  // assert
+  const input = Locator('#QuickPick .InputBox')
+  await expect(input).toHaveValue('')
 }

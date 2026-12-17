@@ -17,14 +17,16 @@ interface ConfiguredTask {
 }
 
 export const getDefaultBuildTask = (content: string): Task => {
-  const configuration = JSON.parse(content) as { tasks?: unknown }
-  if (!configuration || typeof configuration !== 'object' || !Array.isArray(configuration.tasks)) {
+  const configuration: unknown = JSON.parse(content)
+  if (!configuration || typeof configuration !== 'object' || !('tasks' in configuration) || !Array.isArray(configuration.tasks)) {
     throw new Error('Task configuration must contain a tasks array.')
   }
 
-  const defaultBuildTasks = (configuration.tasks as ConfiguredTask[]).filter((candidate) => {
-    return candidate && candidate.group?.kind === 'build' && candidate.group.isDefault === true
-  })
+  const defaultBuildTasks = (configuration.tasks as readonly (ConfiguredTask | null | undefined)[]).filter(
+    (candidate): candidate is ConfiguredTask => {
+      return candidate !== null && candidate !== undefined && candidate.group?.kind === 'build' && candidate.group.isDefault === true
+    },
+  )
   if (defaultBuildTasks.length === 0) {
     throw new Error('No default build task is configured in .lvce/tasks.json.')
   }

@@ -7,8 +7,9 @@ export const set = (value: Rpc): void => {
 }
 
 export const invoke = <T>(method: string, ...args: unknown[]): Promise<T> => {
-  if (!state.rpc) {
+  const { rpc } = state
+  if (!rpc) {
     throw new Error('Cache worker is not initialized')
   }
-  return state.rpc.invoke(method, ...args) as Promise<T>
+  return rpc.invoke(method, ...args) as Promise<T>
 }

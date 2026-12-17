@@ -14,6 +14,7 @@ export const focusIndex = async (state: QuickPickState, index: number): Promise<
 
     // TODO need to scroll up
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- wrapCommand applies the returned state after focus and icon loading
       ...state,
       deltaY: minLineY * itemHeight,
       fileIconCache: newFileIconCache,
@@ -31,6 +32,7 @@ export const focusIndex = async (state: QuickPickState, index: number): Promise<
     const { icons, newFileIconCache } = await GetQuickPickFileIcons.getQuickPickFileIcons(sliced, fileIconCache)
 
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- wrapCommand applies the returned state after focus and icon loading
       ...state,
       deltaY: minLineY * itemHeight,
       fileIconCache: newFileIconCache,
@@ -45,6 +47,7 @@ export const focusIndex = async (state: QuickPickState, index: number): Promise<
   const { icons, newFileIconCache } = await GetQuickPickFileIcons.getQuickPickFileIcons(sliced, fileIconCache)
 
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- wrapCommand applies the returned state after focus and icon loading
     ...state,
     fileIconCache: newFileIconCache,
     focusedIndex: index,
