@@ -56,8 +56,7 @@ const getUniqueLanguages = (languages: readonly (Language | null | undefined)[])
     seen.add(language.id)
     uniqueLanguages.push(language)
   }
-  uniqueLanguages.sort((a, b) => a.id.localeCompare(b.id))
-  return uniqueLanguages
+  return uniqueLanguages.toSorted((a, b) => a.id.localeCompare(b.id))
 }
 
 export const getPicks = async ({ assetDir = '', platform = 0 }: Readonly<{ assetDir?: string; platform?: number }> = {}): Promise<

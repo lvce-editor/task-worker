@@ -39,6 +39,5 @@ export const rankCommandPicks = (items: readonly ProtoVisibleItem[], value: stri
     rank: getMatchRank(item.label.toLowerCase(), item.matches, normalizedValue),
   }))
   // The first match entry is the fuzzy score; the remaining entries describe highlights.
-  ranked.sort((a, b) => b.rank - a.rank || b.item.matches[0] - a.item.matches[0])
-  return ranked.map(({ item }) => item)
+  return ranked.toSorted((a, b) => b.rank - a.rank || b.item.matches[0] - a.item.matches[0]).map(({ item }) => item)
 }

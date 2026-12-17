@@ -176,19 +176,19 @@ test('throws error for invalid inputType', async () => {
   const state = { ...CreateDefaultState.createDefaultState(), providerId: 0, value: 'test' }
   await expect(async () => {
     await HandleBeforeInput.handleBeforeInput(state, undefined as unknown as string, '', 0, 0)
-  }).rejects.toThrow()
+  }).rejects.toThrow('expected value to be of type string')
 })
 
 test('throws error for invalid selectionStart', async () => {
   const state = { ...CreateDefaultState.createDefaultState(), providerId: 0, value: 'test' }
   await expect(async () => {
     await HandleBeforeInput.handleBeforeInput(state, InputEventType.InsertText, '', 'invalid' as unknown as number, 0)
-  }).rejects.toThrow()
+  }).rejects.toThrow('expected value to be of type number')
 })
 
 test('throws error for invalid selectionEnd', async () => {
   const state = { ...CreateDefaultState.createDefaultState(), providerId: 0, value: 'test' }
   await expect(async () => {
     await HandleBeforeInput.handleBeforeInput(state, InputEventType.InsertText, '', 0, 'invalid' as unknown as number)
-  }).rejects.toThrow()
+  }).rejects.toThrow('expected value to be of type number')
 })

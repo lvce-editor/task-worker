@@ -1,4 +1,4 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import type { ProtoVisibleItem } from '../src/parts/ProtoVisibleItem/ProtoVisibleItem.ts'
 import type { QuickPickState } from '../src/parts/QuickPickState/QuickPickState.ts'
 import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
@@ -6,6 +6,10 @@ import * as Diff2 from '../src/parts/Diff2/Diff2.ts'
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
 import * as InputSource from '../src/parts/InputSource/InputSource.ts'
 import * as QuickPickStates from '../src/parts/QuickPickStates/QuickPickStates.ts'
+
+beforeEach(() => {
+  QuickPickStates.clear()
+})
 
 const createState = (overrides: Partial<QuickPickState> = {}): QuickPickState => {
   return {

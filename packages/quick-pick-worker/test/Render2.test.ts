@@ -1,4 +1,4 @@
-import { expect, jest, test } from '@jest/globals'
+import { beforeEach, expect, jest, test } from '@jest/globals'
 import { WhenExpression } from '@lvce-editor/constants'
 import { createMockRpc } from '@lvce-editor/rpc'
 import { RendererProcess } from '@lvce-editor/rpc-registry'
@@ -7,6 +7,10 @@ import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefau
 import * as DiffType from '../src/parts/DiffType/DiffType.ts'
 import * as QuickPickStates from '../src/parts/QuickPickStates/QuickPickStates.ts'
 import * as Render2 from '../src/parts/Render2/Render2.ts'
+
+beforeEach(() => {
+  QuickPickStates.clear()
+})
 
 const createState = (focusedIndex: number): QuickPickState => {
   return {
