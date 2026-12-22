@@ -9,8 +9,8 @@ test('getRecentlyOpened filters out duplicate uris', async () => {
 
   const result = await GetRecentlyOpened.getRecentlyOpened()
 
-  expect(result).toEqual(['file:///a', 'file:///b', 'file:///c'])
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.getRecentlyOpened']])
+  expect(result).toStrictEqual(['file:///a', 'file:///b', 'file:///c'])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.getRecentlyOpened']])
 })
 
 test('getRecentlyOpened filters out equivalent file uri and absolute path representations', async () => {
@@ -25,8 +25,8 @@ test('getRecentlyOpened filters out equivalent file uri and absolute path repres
 
   const result = await GetRecentlyOpened.getRecentlyOpened()
 
-  expect(result).toEqual(['file:///test/primary/about-view', 'file:///test/secondary/about-view'])
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.getRecentlyOpened']])
+  expect(result).toStrictEqual(['file:///test/primary/about-view', 'file:///test/secondary/about-view'])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.getRecentlyOpened']])
 })
 
 test('getRecentlyOpened preserves a unique absolute path', async () => {
@@ -36,8 +36,8 @@ test('getRecentlyOpened preserves a unique absolute path', async () => {
 
   const result = await GetRecentlyOpened.getRecentlyOpened()
 
-  expect(result).toEqual(['/test/projects/about-view'])
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.getRecentlyOpened']])
+  expect(result).toStrictEqual(['/test/projects/about-view'])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.getRecentlyOpened']])
 })
 
 test('getRecentlyOpened preserves non-file and malformed uris', async () => {
@@ -47,6 +47,6 @@ test('getRecentlyOpened preserves non-file and malformed uris', async () => {
 
   const result = await GetRecentlyOpened.getRecentlyOpened()
 
-  expect(result).toEqual(['vscode-remote://ssh-remote+host/test/project', 'file://['])
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.getRecentlyOpened']])
+  expect(result).toStrictEqual(['vscode-remote://ssh-remote+host/test/project', 'file://['])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.getRecentlyOpened']])
 })

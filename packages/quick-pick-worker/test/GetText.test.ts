@@ -22,8 +22,8 @@ test('returns joined lines from active editor', async () => {
   const result = await GetText.getText()
 
   expect(result).toBe('line 1\nline 2\nline 3')
-  expect(mockRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId']])
-  expect(mockEditorRpc.invocations).toEqual([['Editor.getLines2', editorId]])
+  expect(mockRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId']])
+  expect(mockEditorRpc.invocations).toStrictEqual([['Editor.getLines2', editorId]])
 })
 
 test('handles empty lines array', async () => {
@@ -46,8 +46,8 @@ test('handles empty lines array', async () => {
   const result = await GetText.getText()
 
   expect(result).toBe('')
-  expect(mockRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId']])
-  expect(mockEditorRpc.invocations).toEqual([['Editor.getLines2', editorId]])
+  expect(mockRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId']])
+  expect(mockEditorRpc.invocations).toStrictEqual([['Editor.getLines2', editorId]])
 })
 
 test('handles single line', async () => {
@@ -70,8 +70,8 @@ test('handles single line', async () => {
   const result = await GetText.getText()
 
   expect(result).toBe('single line')
-  expect(mockRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId']])
-  expect(mockEditorRpc.invocations).toEqual([['Editor.getLines2', editorId]])
+  expect(mockRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId']])
+  expect(mockEditorRpc.invocations).toStrictEqual([['Editor.getLines2', editorId]])
 })
 
 test('handles lines with empty strings', async () => {
@@ -94,8 +94,8 @@ test('handles lines with empty strings', async () => {
   const result = await GetText.getText()
 
   expect(result).toBe('line 1\n\nline 3\n')
-  expect(mockRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId']])
-  expect(mockEditorRpc.invocations).toEqual([['Editor.getLines2', editorId]])
+  expect(mockRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId']])
+  expect(mockEditorRpc.invocations).toStrictEqual([['Editor.getLines2', editorId]])
 })
 
 test('handles error from getActiveEditorId', async () => {
@@ -108,8 +108,8 @@ test('handles error from getActiveEditorId', async () => {
   using mockEditorRpc = EditorWorker.registerMockRpc({})
 
   await expect(GetText.getText()).rejects.toThrow('Failed to get active editor')
-  expect(mockRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId']])
-  expect(mockEditorRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId']])
+  expect(mockEditorRpc.invocations).toStrictEqual([])
 })
 
 test('handles error from getLines', async () => {
@@ -129,6 +129,6 @@ test('handles error from getLines', async () => {
   })
 
   await expect(GetText.getText()).rejects.toThrow('Failed to get lines')
-  expect(mockRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId']])
-  expect(mockEditorRpc.invocations).toEqual([['Editor.getLines2', editorId]])
+  expect(mockRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId']])
+  expect(mockEditorRpc.invocations).toStrictEqual([['Editor.getLines2', editorId]])
 })

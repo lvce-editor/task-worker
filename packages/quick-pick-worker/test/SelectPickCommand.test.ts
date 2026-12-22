@@ -23,7 +23,7 @@ test('selectPickBuiltin calls RendererWorker.invoke with item id and args', asyn
 
   const result = await selectPick(pick)
 
-  expect(mockRpc.invocations).toEqual([['AutoUpdater.checkForUpdates', 'arg1', 'arg2']])
+  expect(mockRpc.invocations).toStrictEqual([['AutoUpdater.checkForUpdates', 'arg1', 'arg2']])
   expect(result.command).toBe(QuickPickReturnValue.KeepOpen)
 })
 
@@ -80,7 +80,7 @@ test('selectPickBuiltin returns Hide when shouldHide returns true', async () => 
   const result = await selectPick(pick)
 
   expect(result.command).toBe(QuickPickReturnValue.Hide)
-  expect(mockRpc.invocations).toEqual([['test-command']])
+  expect(mockRpc.invocations).toStrictEqual([['test-command']])
 })
 
 test('selectPickBuiltin handles item without args', async () => {
@@ -101,7 +101,7 @@ test('selectPickBuiltin handles item without args', async () => {
 
   const result = await selectPick(pick)
 
-  expect(mockRpc.invocations).toEqual([['AutoUpdater.checkForUpdates']])
+  expect(mockRpc.invocations).toStrictEqual([['AutoUpdater.checkForUpdates']])
   expect(result.command).toBe(QuickPickReturnValue.KeepOpen)
 })
 
@@ -123,7 +123,7 @@ test('selectPickExtension calls ExtensionHost.executeCommand and hides the quick
 
   const result = await selectPick(pick)
 
-  expect(mockRpc.invocations).toEqual([['ExtensionHost.executeCommand', 'my-extension-command']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionHost.executeCommand', 'my-extension-command']])
   expect(result.command).toBe(QuickPickReturnValue.Hide)
 })
 
@@ -151,7 +151,7 @@ test('selectPickExtension handles errors and shows error dialog', async () => {
   const result = await selectPick(pick)
 
   expect(mockRpc.invocations.length).toBeGreaterThanOrEqual(2)
-  expect(mockRpc.invocations[0]).toEqual(['ExtensionHost.executeCommand', 'failing-command'])
+  expect(mockRpc.invocations[0]).toStrictEqual(['ExtensionHost.executeCommand', 'failing-command'])
   expect(mockRpc.invocations.some((inv) => inv[0] === 'ErrorHandling.showErrorDialog')).toBe(true)
   expect(result.command).toBe(QuickPickReturnValue.Hide)
 

@@ -3,7 +3,7 @@ import { getPicks } from '../src/parts/GetPicksSymbol/GetPicksSymbol.ts'
 
 test('getPicks returns empty array', async () => {
   const result = await getPicks()
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getPicks returns readonly array', async () => {

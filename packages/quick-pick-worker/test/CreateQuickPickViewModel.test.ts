@@ -20,7 +20,7 @@ test('creates view model with empty states', () => {
   expect(typeof viewModel.scrollBarTop).toBe('number')
   expect(viewModel.uid).toBe(1)
   expect(viewModel.value).toBe('')
-  expect(viewModel.visibleItems).toEqual([])
+  expect(viewModel.visibleItems).toStrictEqual([])
 })
 
 test('creates view model with items', () => {
@@ -244,6 +244,6 @@ test('handles empty items array', () => {
     items: [],
   }
   const viewModel = CreateQuickPickViewModel.createQuickPickViewModel(oldState, newState)
-  expect(viewModel.visibleItems).toEqual([])
+  expect(viewModel.visibleItems).toStrictEqual([])
   expect(viewModel.scrollBarHeight).toBe(0)
 })

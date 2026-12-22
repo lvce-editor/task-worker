@@ -13,7 +13,7 @@ test('returns state unchanged', async () => {
   const state: QuickPickState = { ...CreateDefaultState.createDefaultState(), uid: 1, value: 'test' }
   const result = await HandleBlur.handleBlur(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', 1]])
 })
 
 test('returns state with different properties unchanged', async () => {
@@ -34,7 +34,7 @@ test('returns state with different properties unchanged', async () => {
   expect(result.uid).toBe(42)
   expect(result.value).toBe('some value')
   expect(result.width).toBe(800)
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', 42]])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', 42]])
 })
 
 test('returns state with focused property unchanged', async () => {
@@ -46,7 +46,7 @@ test('returns state with focused property unchanged', async () => {
   const result = await HandleBlur.handleBlur(state)
   expect(result).toBe(state)
   expect(result.focused).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', state.uid]])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', state.uid]])
 })
 
 test('returns state with focused false unchanged', async () => {
@@ -58,7 +58,7 @@ test('returns state with focused false unchanged', async () => {
   const result = await HandleBlur.handleBlur(state)
   expect(result).toBe(state)
   expect(result.focused).toBe(false)
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', state.uid]])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', state.uid]])
 })
 
 test('returns state with items and focusedIndex unchanged', async () => {
@@ -80,7 +80,7 @@ test('returns state with items and focusedIndex unchanged', async () => {
   expect(result.focusedIndex).toBe(2)
   expect(result.items).toHaveLength(3)
   expect(result.items[0].label).toBe('item1')
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', state.uid]])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', state.uid]])
 })
 
 test('returns state with complex configuration unchanged', async () => {
@@ -109,7 +109,7 @@ test('returns state with complex configuration unchanged', async () => {
   expect(result.uid).toBe(999)
   expect(result.value).toBe('complex state')
   expect(result.width).toBe(1000)
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', 999]])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', 999]])
 })
 
 test('calls closeWidget with quick pick uid', async () => {
@@ -120,7 +120,7 @@ test('calls closeWidget with quick pick uid', async () => {
   const state: QuickPickState = { ...CreateDefaultState.createDefaultState(), uid: 123 }
   await HandleBlur.handleBlur(state)
 
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', 123]])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', 123]])
 })
 
 test('does not resolve a callback when executable custom items lose focus', async () => {
@@ -141,5 +141,5 @@ test('does not resolve a callback when executable custom items lose focus', asyn
   const result = await HandleBlur.handleBlur(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', 123]])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', 123]])
 })

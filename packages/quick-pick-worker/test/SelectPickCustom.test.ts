@@ -25,7 +25,7 @@ test('selectPick calls QuickPick.executeCallback with input result', async () =>
 
   const result = await selectPick(pick, 'typed value')
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'QuickPick.executeCallback',
       'resolve-id-123',
@@ -58,7 +58,7 @@ test('selectPick returns quick pick item value in quickPick mode', async () => {
 
   const result = await selectPick(pick, '')
 
-  expect(mockRpc.invocations).toEqual([['QuickPick.executeCallback', 'another-resolve-id', 'custom-value']])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.executeCallback', 'another-resolve-id', 'custom-value']])
   expect(result.command).toBe(QuickPickReturnValue.Hide)
 })
 
@@ -81,7 +81,7 @@ test('selectPick returns typed value when quickPick accepts input', async () => 
 
   const result = await selectPick(pick, 'feature/new-branch')
 
-  expect(mockRpc.invocations).toEqual([['QuickPick.executeCallback', 'accept-input-resolve-id', 'feature/new-branch']])
+  expect(mockRpc.invocations).toStrictEqual([['QuickPick.executeCallback', 'accept-input-resolve-id', 'feature/new-branch']])
   expect(result.command).toBe(QuickPickReturnValue.Hide)
 })
 
@@ -110,7 +110,7 @@ test('selectPick resolves worker-owned quick pick callback locally', async () =>
   const result = await selectPick(pick, '')
 
   await expect(promise).resolves.toBe('custom-value')
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   expect(result.command).toBe(QuickPickReturnValue.Hide)
 })
 
@@ -137,8 +137,8 @@ test('selectPick returns an executable item command without resolving a callback
 
   const result = await selectPick(pick, '')
 
-  expect(mockRpc.invocations).toEqual([])
-  expect(result).toEqual({
+  expect(mockRpc.invocations).toStrictEqual([])
+  expect(result).toStrictEqual({
     command: QuickPickReturnValue.Hide,
     itemCommand: 'Layout.openSideBarViewlet',
     itemCommandArgs: ['Search'],

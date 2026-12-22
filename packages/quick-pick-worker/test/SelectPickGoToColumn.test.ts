@@ -28,8 +28,8 @@ test('selectPickGoToColumn with ::value parses column and navigates to position'
 
   const result = await SelectPickGoToColumn.selectPickGoToColumn(item, value)
 
-  expect(mockRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId'], ['Editor.cursorSet', 1, 3], ['Editor.handleFocus']])
-  expect(mockEditorRpc.invocations).toEqual([['Editor.getLines2', editorId]])
+  expect(mockRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId'], ['Editor.cursorSet', 1, 3], ['Editor.handleFocus']])
+  expect(mockEditorRpc.invocations).toStrictEqual([['Editor.getLines2', editorId]])
   expect(result.command).toBe(QuickPickReturnValue.Hide)
 })
 
@@ -58,8 +58,8 @@ test('selectPickGoToColumn with ::value handles column at newline', async () => 
 
   const result = await SelectPickGoToColumn.selectPickGoToColumn(item, value)
 
-  expect(mockRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId'], ['Editor.cursorSet', 1, 0], ['Editor.handleFocus']])
-  expect(mockEditorRpc.invocations).toEqual([['Editor.getLines2', editorId]])
+  expect(mockRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId'], ['Editor.cursorSet', 1, 0], ['Editor.handleFocus']])
+  expect(mockEditorRpc.invocations).toStrictEqual([['Editor.getLines2', editorId]])
   expect(result.command).toBe(QuickPickReturnValue.Hide)
 })
 
@@ -88,7 +88,7 @@ test('selectPickGoToColumn with ::value handles column 0', async () => {
 
   const result = await SelectPickGoToColumn.selectPickGoToColumn(item, value)
 
-  expect(mockRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId'], ['Editor.cursorSet', 0, 0], ['Editor.handleFocus']])
-  expect(mockEditorRpc.invocations).toEqual([['Editor.getLines2', editorId]])
+  expect(mockRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId'], ['Editor.cursorSet', 0, 0], ['Editor.handleFocus']])
+  expect(mockEditorRpc.invocations).toStrictEqual([['Editor.getLines2', editorId]])
   expect(result.command).toBe(QuickPickReturnValue.Hide)
 })

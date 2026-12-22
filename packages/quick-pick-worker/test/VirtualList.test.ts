@@ -22,7 +22,7 @@ test('create returns virtual list with default values', () => {
   expect(result.focusedIndex).toBe(-1)
   expect(result.headerHeight).toBe(38)
   expect(result.itemHeight).toBe(30)
-  expect(result.items).toEqual([])
+  expect(result.items).toStrictEqual([])
   expect(result.maxLineY).toBe(0)
   expect(result.minimumSliderSize).toBe(20)
   expect(result.minLineY).toBe(0)

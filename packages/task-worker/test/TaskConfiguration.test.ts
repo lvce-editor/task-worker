@@ -7,7 +7,7 @@ describe('getDefaultBuildTask', () => {
       '{"tasks":[{"command":"npm","group":{"isDefault":true,"kind":"test"},"label":"test"},{"args":["run","build"],"command":"npm","group":{"isDefault":true,"kind":"build"},"label":"build","type":"shell"}]}',
     )
 
-    expect(task).toEqual({ args: ['run', 'build'], command: 'npm', label: 'build' })
+    expect(task).toStrictEqual({ args: ['run', 'build'], command: 'npm', label: 'build' })
     expect(getCommandLine(task)).toBe('npm run build')
     expect(
       getCommandLine(getDefaultBuildTask('{"tasks":[{"args":["hello there"],"command":"echo","group":{"isDefault":true,"kind":"build"}}]}')),

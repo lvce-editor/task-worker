@@ -6,7 +6,7 @@ test('returns empty array when items is empty', () => {
   const items: readonly unknown[] = []
   const icons: readonly string[] = []
   const result = GetProtoVisibleQuickPickItems.getVisible(items, 0, 0, icons)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('slices items correctly with matching icons', () => {
@@ -59,7 +59,7 @@ test('handles minLineY equals maxLineY', () => {
   ]
   const icons: readonly string[] = ['icon1']
   const result = GetProtoVisibleQuickPickItems.getVisible(items, 1, 1, icons)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('handles icons array shorter than slice', () => {
@@ -109,7 +109,7 @@ test('preserves all item properties', () => {
   expect(result[0].direntType).toBe(2)
   expect(result[0].fileIcon).toBe('newIcon')
   expect(result[0].icon).toBe('icon1')
-  expect(result[0].matches).toEqual([1, 2])
+  expect(result[0].matches).toStrictEqual([1, 2])
   expect(result[0].uri).toBe('uri1')
   expect((result[0] as ProtoVisibleItem & { readonly extraProp: string }).extraProp).toBe('extra')
 })

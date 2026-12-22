@@ -12,5 +12,5 @@ test('prefers word boundaries and considers later contiguous occurrences', () =>
     matches: [10],
     uri: '',
   }))
-  expect(rankCommandPicks(items, 'ssh').map((item) => item.label)).toEqual(['Passh: SSH', 'Remote SSH', 'Passh'])
+  expect(rankCommandPicks(items, 'ssh').map((item) => item.label)).toStrictEqual(['Passh: SSH', 'Remote SSH', 'Passh'])
 })

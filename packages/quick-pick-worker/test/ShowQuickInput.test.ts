@@ -17,11 +17,11 @@ test('showQuickInput opens custom quick input with render id', async () => {
     placeholder: 'Enter a value',
   })
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     canceled: false,
     inputValue: 'search',
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'QuickPick.showCustom',
       [],
@@ -46,7 +46,7 @@ test('showQuickInput returns canceled result when renderer returns undefined', a
 
   const result = await ShowQuickInput.showQuickInput({})
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     canceled: true,
     inputValue: '',
   })
@@ -58,8 +58,8 @@ test('showQuickInput returns the result from the calling application', async () 
     'Application.execute': () => ({ canceled: false, inputValue: 'Ada' }),
   })
   const options = { applicationId: 'preview', initialValue: 'World' }
-  await expect(ShowQuickInput.showQuickInput(options)).resolves.toEqual({ canceled: false, inputValue: 'Ada' })
-  expect(rpc.invocations).toEqual([
+  await expect(ShowQuickInput.showQuickInput(options)).resolves.toStrictEqual({ canceled: false, inputValue: 'Ada' })
+  expect(rpc.invocations).toStrictEqual([
     ['Application.execute', 'preview', 'QuickPick.showCustom', [], expect.objectContaining({ initialValue: 'World' })],
   ])
 })
@@ -67,11 +67,11 @@ test('showQuickInput returns the result from the calling application', async () 
 test('showQuickInput defaults to text mode without a renderer or items', async () => {
   using rpc = RendererWorker.registerMockRpc({ 'QuickPick.showCustom': () => undefined })
   await ShowQuickInput.showQuickInput({ initialValue: 'World' })
-  expect(rpc.invocations[0][2]).toEqual(expect.objectContaining({ type: 'text' }))
+  expect(rpc.invocations[0][2]).toStrictEqual(expect.objectContaining({ type: 'text' }))
 })
 
 test('showQuickInput preserves a list when initial items are supplied', async () => {
   using rpc = RendererWorker.registerMockRpc({ 'QuickPick.showCustom': () => undefined })
   await ShowQuickInput.showQuickInput({ initialItems: [{ label: 'World' }] })
-  expect(rpc.invocations[0][2]).toEqual(expect.objectContaining({ type: 'select' }))
+  expect(rpc.invocations[0][2]).toStrictEqual(expect.objectContaining({ type: 'select' }))
 })

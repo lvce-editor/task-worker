@@ -17,7 +17,7 @@ test('creates basic quick pick item virtual dom', () => {
     setSize: 10,
   }
   const dom = GetQuickPickItemVirtualDom.getQuickPickItemVirtualDom(visibleItem)
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       ariaPosInSet: 1,
       ariaSetSize: 10,
@@ -51,7 +51,7 @@ test('handles active item', () => {
     setSize: 10,
   }
   const dom = GetQuickPickItemVirtualDom.getQuickPickItemVirtualDom(visibleItem)
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       ariaPosInSet: 1,
       ariaSetSize: 10,
@@ -86,7 +86,7 @@ test('adds mask icon when specified', () => {
     setSize: 10,
   }
   const dom = GetQuickPickItemVirtualDom.getQuickPickItemVirtualDom(visibleItem)
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       ariaPosInSet: 1,
       ariaSetSize: 10,
@@ -125,7 +125,7 @@ test('adds description when specified', () => {
     setSize: 10,
   }
   const dom = GetQuickPickItemVirtualDom.getQuickPickItemVirtualDom(visibleItem)
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       ariaPosInSet: 1,
       ariaSetSize: 10,
@@ -171,7 +171,7 @@ test('adds remove button when specified', () => {
     uri: 'file:///test',
   }
   const dom = GetQuickPickItemVirtualDom.getQuickPickItemVirtualDom(visibleItem)
-  expect(dom.at(-2)).toEqual({
+  expect(dom.at(-2)).toStrictEqual({
     ariaLabel: 'Remove from Recently Opened',
     childCount: 1,
     className: 'QuickPickItemRemove',
@@ -179,7 +179,7 @@ test('adds remove button when specified', () => {
     title: 'Remove from Recently Opened',
     type: VirtualDomElements.Button,
   })
-  expect(dom.at(-1)).toEqual({
+  expect(dom.at(-1)).toStrictEqual({
     childCount: 0,
     text: '×',
     type: 12,
@@ -207,7 +207,7 @@ test('adds highlights for matched text', () => {
     setSize: 10,
   }
   const dom = GetQuickPickItemVirtualDom.getQuickPickItemVirtualDom(visibleItem)
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       ariaPosInSet: 1,
       ariaSetSize: 10,

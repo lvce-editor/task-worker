@@ -3,7 +3,7 @@ import { getCss } from '../src/parts/GetCss/GetCss.ts'
 
 test('getCss returns css variables for quick pick layout', () => {
   const result = getCss(50, 4, 100)
-  expect(result).toEqual(`.QuickPick {
+  expect(result).toStrictEqual(`.QuickPick {
   --QuickPickItemsHeight: 100px;
   --ScrollBarThumbHeight: 50px;
   --ScrollBarThumbTop: 4px;

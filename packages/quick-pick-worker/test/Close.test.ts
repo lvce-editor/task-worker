@@ -18,7 +18,7 @@ test('close calls closeWidget with correct uid', async () => {
 
   const result = await Close.close(state)
 
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', 123]])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', 123]])
   expect(result).toBe(state)
 })
 
@@ -35,7 +35,7 @@ test('close returns the same state object', async () => {
 
   const result = await Close.close(state)
 
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', 456]])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', 456]])
   expect(result).toBe(state)
 })
 
@@ -57,5 +57,5 @@ test('close does not resolve a callback for executable custom items', async () =
   const result = await Close.close(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', 123]])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', 123]])
 })

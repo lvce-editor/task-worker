@@ -15,8 +15,8 @@ test('getQuickPickFileIcons returns icons and updates cache', async () => {
   ]
   const fileIconCache = { '/file1.txt': 'icon1' }
   const { icons, newFileIconCache } = await getQuickPickFileIcons(items, fileIconCache)
-  expect(icons).toEqual(['icon1', 'icon-for-file2.txt'])
-  expect(newFileIconCache).toEqual({ '/file1.txt': 'icon1', '/file2.txt': 'icon-for-file2.txt' })
+  expect(icons).toStrictEqual(['icon1', 'icon-for-file2.txt'])
+  expect(newFileIconCache).toStrictEqual({ '/file1.txt': 'icon1', '/file2.txt': 'icon-for-file2.txt' })
   expect(mockRpc.invocations.length).toBeGreaterThan(0)
   expect(mockRpc.invocations.some((inv) => inv[0] === 'IconTheme.getFileIcon')).toBe(true)
 })
@@ -33,9 +33,9 @@ test('getQuickPickFileIcons with all icons cached', async () => {
   ]
   const fileIconCache = { '/file1.txt': 'icon1', '/file2.txt': 'icon2' }
   const { icons, newFileIconCache } = await getQuickPickFileIcons(items, fileIconCache)
-  expect(icons).toEqual(['icon1', 'icon2'])
-  expect(newFileIconCache).toEqual(fileIconCache)
-  expect(mockRpc.invocations).toEqual([])
+  expect(icons).toStrictEqual(['icon1', 'icon2'])
+  expect(newFileIconCache).toStrictEqual(fileIconCache)
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('getQuickPickFileIcons uses a separate icon name', async () => {
@@ -57,6 +57,6 @@ test('getQuickPickFileIcons uses a separate icon name', async () => {
   ]
   const { icons } = await getQuickPickFileIcons(items, {})
 
-  expect(icons).toEqual(['icon-for-file.ts'])
-  expect(mockRpc.invocations).toEqual([['IconTheme.getFileIcon', { name: 'file.ts' }]])
+  expect(icons).toStrictEqual(['icon-for-file.ts'])
+  expect(mockRpc.invocations).toStrictEqual([['IconTheme.getFileIcon', { name: 'file.ts' }]])
 })

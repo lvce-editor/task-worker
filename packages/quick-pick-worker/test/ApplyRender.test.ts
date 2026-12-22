@@ -9,7 +9,7 @@ test('returns empty array when diffResult is empty', () => {
   const newState = CreateDefaultState.createDefaultState()
   const diffResult: readonly number[] = []
   const result = ApplyRender.applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('skips Height diff type', () => {
@@ -17,7 +17,7 @@ test('skips Height diff type', () => {
   const newState = CreateDefaultState.createDefaultState()
   const diffResult: readonly number[] = [DiffType.Height]
   const result = ApplyRender.applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('calls renderer for RenderCss', () => {
@@ -25,7 +25,7 @@ test('calls renderer for RenderCss', () => {
   const newState = CreateDefaultState.createDefaultState()
   const diffResult: readonly number[] = [DiffType.RenderCss]
   const result = ApplyRender.applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     [
       'Viewlet.setCss',
       1,
@@ -50,7 +50,7 @@ test('skips RenderFocusedIndex diff type', () => {
   const newState = CreateDefaultState.createDefaultState()
   const diffResult: readonly number[] = [DiffType.RenderFocusedIndex]
   const result = ApplyRender.applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('skips both Height and RenderFocusedIndex', () => {
@@ -58,7 +58,7 @@ test('skips both Height and RenderFocusedIndex', () => {
   const newState = CreateDefaultState.createDefaultState()
   const diffResult: readonly number[] = [DiffType.Height, DiffType.RenderFocusedIndex]
   const result = ApplyRender.applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('calls renderer for RenderItems', () => {
@@ -84,7 +84,7 @@ test('calls renderer for RenderValue', () => {
   }
   const diffResult: readonly number[] = [DiffType.RenderValue]
   const result = ApplyRender.applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([['Viewlet.setValueByName', newState.uid, 'QuickPickInput', 'test-value']])
+  expect(result).toStrictEqual([['Viewlet.setValueByName', newState.uid, 'QuickPickInput', 'test-value']])
 })
 
 test('calls renderer for RenderFocus', () => {
@@ -96,7 +96,7 @@ test('calls renderer for RenderFocus', () => {
   }
   const diffResult: readonly number[] = [DiffType.RenderFocus]
   const result = ApplyRender.applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ['Viewlet.setFocusContext', newState.uid, WhenExpression.FocusQuickPickInput],
     ['Viewlet.focusElementByName', newState.uid, 'QuickPickInput'],
   ])
@@ -126,7 +126,7 @@ test('handles multiple diff types', () => {
   }
   const diffResult: readonly number[] = [DiffType.RenderValue, DiffType.RenderFocus]
   const result = ApplyRender.applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ['Viewlet.setValueByName', newState.uid, 'QuickPickInput', 'test'],
     ['Viewlet.setFocusContext', newState.uid, WhenExpression.FocusQuickPickInput],
     ['Viewlet.focusElementByName', newState.uid, 'QuickPickInput'],
@@ -142,7 +142,7 @@ test('skips Height and RenderFocusedIndex in mixed diff types', () => {
   }
   const diffResult: readonly number[] = [DiffType.Height, DiffType.RenderValue, DiffType.RenderFocusedIndex, DiffType.RenderFocus]
   const result = ApplyRender.applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ['Viewlet.setValueByName', newState.uid, 'QuickPickInput', 'test'],
     ['Viewlet.setFocusContext', newState.uid, WhenExpression.FocusQuickPickInput],
     ['Viewlet.focusElementByName', newState.uid, 'QuickPickInput'],
@@ -158,7 +158,7 @@ test('handles RenderCss in mixed diff types', () => {
   }
   const diffResult: readonly number[] = [DiffType.RenderCss, DiffType.RenderValue, DiffType.RenderFocusedIndex, DiffType.RenderFocus]
   const result = ApplyRender.applyRender(oldState, newState, diffResult)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     expect.arrayContaining(['Viewlet.setCss', newState.uid]),
     ['Viewlet.setValueByName', newState.uid, 'QuickPickInput', 'test'],
     ['Viewlet.setFocusContext', newState.uid, WhenExpression.FocusQuickPickInput],

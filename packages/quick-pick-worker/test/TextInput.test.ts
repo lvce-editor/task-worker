@@ -27,12 +27,12 @@ test('text input loads and accepts freeform text without list work or list seman
     const dom = RenderItems.renderItemsDom(updated)
     expect(dom.some((node) => node.text === 'No Results')).toBe(false)
     expect(dom.some((node) => node.role === 'listbox' || node.role === 'combobox')).toBe(false)
-    expect(dom.some((node) => node.ariaAutoComplete === 'list')).toBe(false)
+    expect(dom.some((node) => node['aria-autocomplete'] === 'list')).toBe(false)
   }
-  expect(extensionRpc.invocations).toEqual([])
-  expect(rendererRpc.invocations).toEqual([])
+  expect(extensionRpc.invocations).toStrictEqual([])
+  expect(rendererRpc.invocations).toStrictEqual([])
   await SelectPickCustom.selectPick({ description: '', direntType: 0, fileIcon: '', icon: '', label: '', matches: [], uri: '' }, 'Ada')
-  expect(rendererRpc.invocations).toEqual([['QuickPick.executeCallback', 42, { canceled: false, inputValue: 'Ada' }]])
+  expect(rendererRpc.invocations).toStrictEqual([['QuickPick.executeCallback', 42, { canceled: false, inputValue: 'Ada' }]])
 })
 
 test('empty selection pickers still display No Results', async () => {

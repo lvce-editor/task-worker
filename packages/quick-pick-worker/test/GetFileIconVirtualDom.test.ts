@@ -7,7 +7,7 @@ import * as GetFileIconVirtualDom from '../src/parts/GetFileIconVirtualDom/GetFi
 test('creates virtual dom node for file icon', () => {
   const icon = '/path/to/icon.png'
   const result = GetFileIconVirtualDom.getFileIconVirtualDom(icon)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: ClassNames.FileIcon,
     role: AriaRoles.None,
@@ -19,7 +19,7 @@ test('creates virtual dom node for file icon', () => {
 test('handles empty icon path', () => {
   const icon = ''
   const result = GetFileIconVirtualDom.getFileIconVirtualDom(icon)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: ClassNames.FileIcon,
     role: AriaRoles.None,

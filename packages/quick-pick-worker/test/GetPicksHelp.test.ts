@@ -8,7 +8,7 @@ test('getPicks returns all help items', async () => {
   const result = await GetPicksHelp.getPicks()
 
   expect(result).toHaveLength(6)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     description: QuickPickStrings.goToFile(),
     direntType: DirentType.None,
     fileIcon: '',
@@ -17,7 +17,7 @@ test('getPicks returns all help items', async () => {
     matches: [],
     uri: '',
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     description: QuickPickStrings.goToLineColumn(),
     direntType: DirentType.None,
     fileIcon: '',
@@ -26,7 +26,7 @@ test('getPicks returns all help items', async () => {
     matches: [],
     uri: '',
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     description: QuickPickStrings.goToSymbolInEditor(),
     direntType: DirentType.None,
     fileIcon: '',
@@ -35,7 +35,7 @@ test('getPicks returns all help items', async () => {
     matches: [],
     uri: '',
   })
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     description: QuickPickStrings.searchForText(),
     direntType: DirentType.None,
     fileIcon: '',
@@ -44,7 +44,7 @@ test('getPicks returns all help items', async () => {
     matches: [],
     uri: '',
   })
-  expect(result[4]).toEqual({
+  expect(result[4]).toStrictEqual({
     description: QuickPickStrings.showAndRunCommands(),
     direntType: DirentType.None,
     fileIcon: '',
@@ -53,7 +53,7 @@ test('getPicks returns all help items', async () => {
     matches: [],
     uri: '',
   })
-  expect(result[5]).toEqual({
+  expect(result[5]).toStrictEqual({
     description: QuickPickStrings.openView(),
     direntType: DirentType.None,
     fileIcon: '',

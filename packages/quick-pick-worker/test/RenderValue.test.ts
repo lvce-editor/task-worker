@@ -15,5 +15,5 @@ test.each([
     value: value2,
   }
 
-  expect(RenderValue.renderValue(oldState, newState)).toEqual(['Viewlet.setValueByName', newState.uid, InputName.QuickPickInput, value3])
+  expect(RenderValue.renderValue(oldState, newState)).toStrictEqual(['Viewlet.setValueByName', newState.uid, InputName.QuickPickInput, value3])
 })

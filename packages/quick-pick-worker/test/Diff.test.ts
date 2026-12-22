@@ -40,7 +40,7 @@ test('diff returns empty array when all modules return true', () => {
     minLineY: 0,
   })
   const result = Diff.diff(oldState, newState)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('diff returns RenderCss when items length differs', () => {

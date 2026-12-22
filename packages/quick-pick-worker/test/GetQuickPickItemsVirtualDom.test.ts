@@ -6,7 +6,7 @@ import * as GetQuickPickNoResultsVirtualDom from '../src/parts/GetQuickPickNoRes
 
 test('getQuickPickItemsVirtualDom - empty items', () => {
   const result = GetQuickPickItemsVirtualDom.getQuickPickItemsVirtualDom([])
-  expect(result).toEqual(GetQuickPickNoResultsVirtualDom.getQuickPickNoResultsVirtualDom())
+  expect(result).toStrictEqual(GetQuickPickNoResultsVirtualDom.getQuickPickNoResultsVirtualDom())
 })
 
 test('getQuickPickItemsVirtualDom - with items', () => {
@@ -37,5 +37,5 @@ test('getQuickPickItemsVirtualDom - with items', () => {
     ...GetQuickPickItemVirtualDom.getQuickPickItemVirtualDom(visibleItems[0]),
     ...GetQuickPickItemVirtualDom.getQuickPickItemVirtualDom(visibleItems[1]),
   ]
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })

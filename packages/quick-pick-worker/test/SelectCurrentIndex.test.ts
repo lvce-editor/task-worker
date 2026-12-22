@@ -42,7 +42,7 @@ test('selectCurrentIndex accepts input when custom quick pick has no items', asy
   const result = await selectCurrentIndex(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['QuickPick.executeCallback', 'resolve-id', 'feature/new-branch'],
     ['Viewlet.closeWidget', 123],
   ])
@@ -79,7 +79,7 @@ test('selectCurrentIndex closes the command palette without awaiting the extensi
   const result = await selectCurrentIndex(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Viewlet.closeWidget', 123],
     ['ExtensionHost.executeCommand', 'test-extension-command'],
   ])
@@ -123,7 +123,7 @@ test('selectCurrentIndex calls selectIndex with focusedIndex', async () => {
   expect(closeWidgetCalled).toBe(true)
   expect(closeWidgetId).toBe(123)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', 123], ['test-command']])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', 123], ['test-command']])
 })
 
 test('selectCurrentIndex uses focusedIndex correctly with minLineY', async () => {
@@ -191,7 +191,7 @@ test('selectCurrentIndex uses focusedIndex correctly with minLineY', async () =>
 
   expect(closeWidgetCalled).toBe(true)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', 123], ['test-command']])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', 123], ['test-command']])
 })
 
 test('selectCurrentIndex handles different focusedIndex values', async () => {

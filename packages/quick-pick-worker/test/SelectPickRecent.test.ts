@@ -20,7 +20,7 @@ test('selectPick calls Workspace.setPath with the pick uri', async () => {
 
   const result = await SelectPickRecent.selectPick(pick)
 
-  expect(mockRpc.invocations).toEqual([['Workspace.setPath', '/path/to/workspace']])
+  expect(mockRpc.invocations).toStrictEqual([['Workspace.setPath', '/path/to/workspace']])
   expect(result.command).toBe(QuickPickReturnValue.Hide)
 })
 
@@ -41,7 +41,7 @@ test('selectPick returns Hide command after opening workspace folder', async () 
 
   const result = await SelectPickRecent.selectPick(pick)
 
-  expect(mockRpc.invocations).toEqual([['Workspace.setPath', '/another/path']])
+  expect(mockRpc.invocations).toStrictEqual([['Workspace.setPath', '/another/path']])
   expect(result.command).toBe(QuickPickReturnValue.Hide)
 })
 
@@ -62,7 +62,7 @@ test('selectPick handles different uri formats', async () => {
 
   const result = await SelectPickRecent.selectPick(pick)
 
-  expect(mockRpc.invocations).toEqual([['Workspace.setUri', 'file:///home/user/project']])
+  expect(mockRpc.invocations).toStrictEqual([['Workspace.setUri', 'file:///home/user/project']])
   expect(result.command).toBe(QuickPickReturnValue.Hide)
 })
 
@@ -83,6 +83,6 @@ test('selectPick preserves the original remote uri', async () => {
     uri,
   })
 
-  expect(mockRpc.invocations).toEqual([['Workspace.setUri', uri]])
+  expect(mockRpc.invocations).toStrictEqual([['Workspace.setUri', uri]])
   expect(result.command).toBe(QuickPickReturnValue.Hide)
 })

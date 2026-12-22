@@ -44,7 +44,7 @@ test('showErrorDialog extracts error properties and calls RendererWorker.showErr
 
   await ErrorHandling.showErrorDialog(error)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ErrorHandling.showErrorDialog',
       {
@@ -66,7 +66,7 @@ test('showErrorDialog handles error without all properties', async () => {
 
   await ErrorHandling.showErrorDialog(error)
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ErrorHandling.showErrorDialog',
       {

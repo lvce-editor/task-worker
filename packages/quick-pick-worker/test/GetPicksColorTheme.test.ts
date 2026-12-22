@@ -11,7 +11,7 @@ test('getPicks returns color theme names as picks', async () => {
   const result = await GetPicksColorTheme.getPicks()
 
   expect(result).toHaveLength(3)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     description: '',
     direntType: 0,
     fileIcon: '',
@@ -22,7 +22,7 @@ test('getPicks returns color theme names as picks', async () => {
   })
   expect(result[1].label).toBe('light-plus')
   expect(result[2].label).toBe('monokai')
-  expect(mockRpc.invocations).toEqual([['ColorTheme.getColorThemeNames', '', 0]])
+  expect(mockRpc.invocations).toStrictEqual([['ColorTheme.getColorThemeNames', '', 0]])
 })
 
 test('getPicks returns empty array when no color themes', async () => {
@@ -32,6 +32,6 @@ test('getPicks returns empty array when no color themes', async () => {
 
   const result = await GetPicksColorTheme.getPicks()
 
-  expect(result).toEqual([])
-  expect(mockRpc.invocations).toEqual([['ColorTheme.getColorThemeNames', '', 0]])
+  expect(result).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['ColorTheme.getColorThemeNames', '', 0]])
 })

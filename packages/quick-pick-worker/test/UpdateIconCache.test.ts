@@ -14,7 +14,7 @@ test('should return original cache when no missing requests', () => {
   const result = updateIconCache(iconCache, missingRequests, newIcons)
 
   expect(result).toBe(iconCache)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     '/path/to/file1.ts': 'file-icon-1',
     '/path/to/file2.ts': 'file-icon-2',
   })
@@ -32,7 +32,7 @@ test('should update cache with new icons for missing requests', () => {
 
   const result = updateIconCache(iconCache, missingRequests, newIcons)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     '/path/to/file1.ts': 'file-icon-1',
     '/path/to/file2.ts': 'new-icon-2',
     '/path/to/file3.ts': 'new-icon-3',
@@ -49,7 +49,7 @@ test('should not modify original cache object', () => {
   const result = updateIconCache(iconCache, missingRequests, newIcons)
 
   expect(result).not.toBe(iconCache)
-  expect(iconCache).toEqual({
+  expect(iconCache).toStrictEqual({
     '/path/to/file1.ts': 'file-icon-1',
   })
 })
@@ -64,7 +64,7 @@ test('should handle empty cache with new requests', () => {
 
   const result = updateIconCache(iconCache, missingRequests, newIcons)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     '/path/to/file1.ts': 'icon-1',
     '/path/to/file2.ts': 'icon-2',
   })
@@ -77,7 +77,7 @@ test('should handle single request and icon', () => {
 
   const result = updateIconCache(iconCache, missingRequests, newIcons)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     '/path/to/file.ts': 'single-icon',
   })
 })

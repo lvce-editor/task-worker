@@ -181,7 +181,7 @@ test('focusIndex updates fileIconCache', async () => {
 
   const result = await focusIndex(state, 1)
 
-  expect(result.fileIconCache).toEqual({
+  expect(result.fileIconCache).toStrictEqual({
     '/file1.txt': 'cached-icon',
     '/file2.txt': 'icon-for-file2.txt',
   })

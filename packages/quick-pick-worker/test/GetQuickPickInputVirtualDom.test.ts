@@ -9,15 +9,15 @@ import * as InputName from '../src/parts/InputName/InputName.ts'
 test('getQuickPickInputVirtualDom', () => {
   const result = GetQuickPickInputVirtualDom.getQuickPickInputVirtualDom()
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.QuickPickInputWrapper,
       type: VirtualDomElements.Div,
     },
     {
-      ariaAutoComplete: 'list',
-      ariaExpanded: true,
+      'aria-autocomplete': 'list',
+      'aria-expanded': true,
       ariaLabel: expect.any(String),
       autocapitalize: 'off',
       autocomplete: 'off',

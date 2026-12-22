@@ -13,7 +13,7 @@ test('getPicks returns custom items from args', async () => {
   const result = await GetPicksCustom.getPicks('search', args)
 
   expect(result).toHaveLength(3)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     args: ['Search'],
     command: 'Layout.openSideBarViewlet',
     description: '',
@@ -34,7 +34,7 @@ test('getPicks returns empty array when args[1] is missing', async () => {
 
   const result = await GetPicksCustom.getPicks('search', args)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getPicks returns empty array when args[1] is empty', async () => {
@@ -42,7 +42,7 @@ test('getPicks returns empty array when args[1] is empty', async () => {
 
   const result = await GetPicksCustom.getPicks('search', args)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getPicks handles items without label', async () => {
@@ -74,7 +74,7 @@ test('getPicks renders quick input items from extension host', async () => {
   const result = await GetPicksCustom.getPicks('search', args)
 
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     args: undefined,
     command: undefined,
     description: '',
@@ -86,5 +86,5 @@ test('getPicks renders quick input items from extension host', async () => {
     uri: '',
     value: 'search-result',
   })
-  expect(mockRpc.invocations).toEqual([['ExtensionHostQuickPick.renderQuickInput', 42, 'search']])
+  expect(mockRpc.invocations).toStrictEqual([['ExtensionHostQuickPick.renderQuickInput', 42, 'search']])
 })

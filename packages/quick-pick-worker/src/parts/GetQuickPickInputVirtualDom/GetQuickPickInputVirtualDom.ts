@@ -20,7 +20,7 @@ export const getQuickPickInputVirtualDom = (
   return [
     inputWrapperNode,
     {
-      ...(!textInput && { ariaAutoComplete: 'list', ariaExpanded: true, role: AriaRoles.ComboBox }),
+      ...(!textInput && { 'aria-autocomplete': 'list', 'aria-expanded': true, role: AriaRoles.ComboBox }),
       ariaLabel: ariaLabel,
       autocapitalize: 'off',
       autocomplete: 'off',

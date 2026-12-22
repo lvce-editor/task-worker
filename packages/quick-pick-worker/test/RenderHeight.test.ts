@@ -9,7 +9,7 @@ test('renders height', () => {
     ...CreateDefaultState.createDefaultState(),
     height: 100,
   }
-  expect(RenderHeight.renderHeight(oldState, newState)).toEqual(['Viewlet.send', 1, RenderMethod.SetItemsHeight, 100])
+  expect(RenderHeight.renderHeight(oldState, newState)).toStrictEqual(['Viewlet.send', 1, RenderMethod.SetItemsHeight, 100])
 })
 
 test('renders default height when height is 0', () => {
@@ -18,7 +18,7 @@ test('renders default height when height is 0', () => {
     ...CreateDefaultState.createDefaultState(),
     height: 0,
   }
-  expect(RenderHeight.renderHeight(oldState, newState)).toEqual(['Viewlet.send', 1, RenderMethod.SetItemsHeight, 20])
+  expect(RenderHeight.renderHeight(oldState, newState)).toStrictEqual(['Viewlet.send', 1, RenderMethod.SetItemsHeight, 20])
 })
 
 test('handles different uid', () => {
@@ -28,5 +28,5 @@ test('handles different uid', () => {
     height: 200,
     uid: 2,
   }
-  expect(RenderHeight.renderHeight(oldState, newState)).toEqual(['Viewlet.send', 2, RenderMethod.SetItemsHeight, 200])
+  expect(RenderHeight.renderHeight(oldState, newState)).toStrictEqual(['Viewlet.send', 2, RenderMethod.SetItemsHeight, 200])
 })
