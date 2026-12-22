@@ -13,8 +13,8 @@ test('getAll - returns empty array by default', async () => {
 
   const result = await MenuEntriesState.getAll()
 
-  expect(result).toEqual([])
-  expect(mockRpc.invocations).toEqual([['Layout.getAllQuickPickMenuEntries']])
+  expect(result).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getAllQuickPickMenuEntries']])
 })
 
 test('add - adds menu entries to fallback state', async () => {
@@ -32,8 +32,8 @@ test('add - adds menu entries to fallback state', async () => {
 
   const result = await MenuEntriesState.getAll()
 
-  expect(result).toEqual(menuEntries)
-  expect(mockRpc.invocations).toEqual([['Layout.getAllQuickPickMenuEntries']])
+  expect(result).toStrictEqual(menuEntries)
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getAllQuickPickMenuEntries']])
 })
 
 test('add - preserves existing entries when adding new ones', async () => {
@@ -50,8 +50,8 @@ test('add - preserves existing entries when adding new ones', async () => {
 
   const result = await MenuEntriesState.getAll()
 
-  expect(result).toEqual([...firstEntries, ...secondEntries])
-  expect(mockRpc.invocations).toEqual([['Layout.getAllQuickPickMenuEntries']])
+  expect(result).toStrictEqual([...firstEntries, ...secondEntries])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getAllQuickPickMenuEntries']])
 })
 
 test('add - handles empty array', async () => {
@@ -67,8 +67,8 @@ test('add - handles empty array', async () => {
 
   const result = await MenuEntriesState.getAll()
 
-  expect(result).toEqual(menuEntries)
-  expect(mockRpc.invocations).toEqual([['Layout.getAllQuickPickMenuEntries']])
+  expect(result).toStrictEqual(menuEntries)
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getAllQuickPickMenuEntries']])
 })
 
 test('getAll - returns renderer worker entries when available', async () => {
@@ -81,6 +81,6 @@ test('getAll - returns renderer worker entries when available', async () => {
 
   const result = await MenuEntriesState.getAll()
 
-  expect(result).toEqual(menuEntries)
-  expect(mockRpc.invocations).toEqual([['Layout.getAllQuickPickMenuEntries']])
+  expect(result).toStrictEqual(menuEntries)
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getAllQuickPickMenuEntries']])
 })

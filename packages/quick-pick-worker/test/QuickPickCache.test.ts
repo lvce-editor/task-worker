@@ -23,7 +23,7 @@ test('reads a valid unexpired cache entry', async () => {
     send: (): void => {},
   })
 
-  await expect(QuickPickCache.get('/workspace')).resolves.toEqual(entry)
+  await expect(QuickPickCache.get('/workspace')).resolves.toStrictEqual(entry)
   expect(invocations[0][0]).toBe('Cache.getCacheStorageItem')
   expect(String(invocations[0][1])).toContain('folder=%2Fworkspace')
 })
@@ -63,7 +63,7 @@ test('writes entries with a 90 day expiry header', async () => {
   await QuickPickCache.set('/workspace', entry)
   const headers = invocation[4] as Record<string, string>
   expect(invocation[0]).toBe('Cache.setCacheStorageItem')
-  expect(JSON.parse(String(invocation[2]))).toEqual(entry)
+  expect(JSON.parse(String(invocation[2]))).toStrictEqual(entry)
   expect(Date.parse(headers.expires)).toBeGreaterThanOrEqual(before + 90 * 24 * 60 * 60 * 1000 - 1000)
   expect(Date.parse(headers.expires)).toBeLessThanOrEqual(Date.now() + 90 * 24 * 60 * 60 * 1000 + 1000)
 })

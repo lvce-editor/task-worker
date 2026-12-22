@@ -13,6 +13,9 @@ test('changes the active editor indentation mode', async () => {
 
   const result = await selectPick(pick)
 
-  expect(mockRendererRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId'], ['Viewlet.executeViewletCommand', 7, 'setIndentation', false]])
+  expect(mockRendererRpc.invocations).toStrictEqual([
+    ['GetActiveEditor.getActiveEditorId'],
+    ['Viewlet.executeViewletCommand', 7, 'setIndentation', false],
+  ])
   expect(result.command).toBe(QuickPickReturnValue.Hide)
 })

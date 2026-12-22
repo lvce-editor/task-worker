@@ -21,7 +21,7 @@ test('selectPick calls setColorTheme with pick label and returns Hide command', 
 
   const result = await selectPick(pick)
 
-  expect(mockRpc.invocations).toEqual([['ColorTheme.setColorTheme', 'dark-plus']])
+  expect(mockRpc.invocations).toStrictEqual([['ColorTheme.setColorTheme', 'dark-plus']])
   expect(result.command).toBe(QuickPickReturnValue.Hide)
 })
 
@@ -42,6 +42,6 @@ test('selectPick handles different color theme labels', async () => {
 
   const result = await selectPick(pick)
 
-  expect(mockRpc.invocations).toEqual([['ColorTheme.setColorTheme', 'light-plus']])
+  expect(mockRpc.invocations).toStrictEqual([['ColorTheme.setColorTheme', 'light-plus']])
   expect(result.command).toBe(QuickPickReturnValue.Hide)
 })

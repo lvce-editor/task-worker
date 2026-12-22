@@ -7,7 +7,7 @@ import * as GetQuickPickInputVirtualDom from '../src/parts/GetQuickPickInputVirt
 test('getQuickPickHeaderVirtualDom', () => {
   const result = GetQuickPickHeaderVirtualDom.getQuickPickHeaderVirtualDom()
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.QuickPickHeader,

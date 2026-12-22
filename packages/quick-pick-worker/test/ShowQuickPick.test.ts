@@ -25,7 +25,7 @@ test('showQuickPick opens custom quick pick and returns selected value', async (
   })
 
   expect(result).toBe('branch-1')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Viewlet.openWidget',
       'QuickPick',
@@ -55,7 +55,7 @@ test('showQuickPick returns undefined when canceled', async () => {
   })
 
   expect(result).toBeUndefined()
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Viewlet.openWidget',
       'QuickPick',
@@ -86,7 +86,7 @@ test('showQuickPick allows accepting custom input', async () => {
   })
 
   expect(result).toBe('feature/new-branch')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Viewlet.openWidget',
       'QuickPick',
@@ -114,7 +114,7 @@ test('showQuickPick can wait only until visible', async () => {
   })
 
   expect(result).toBeUndefined()
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'Viewlet.openWidget',
       'QuickPick',
@@ -148,7 +148,7 @@ test('showQuickPick keeps its explicit application while waiting for selection',
 test('text mode accepts input without requiring acceptInput', async () => {
   using rpc = RendererWorker.registerMockRpc({
     'Viewlet.openWidget': (...args: readonly unknown[]) => {
-      expect(args[4]).toEqual(expect.objectContaining({ acceptInput: true, type: 'text' }))
+      expect(args[4]).toStrictEqual(expect.objectContaining({ acceptInput: true, type: 'text' }))
       QuickPickCallbacks.executeCallback(args[3] as number, 'Ada')
     },
   })

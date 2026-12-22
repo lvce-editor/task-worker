@@ -13,19 +13,20 @@ test('getPicks uses folder name as label and full path as description for file u
 
   const result = await GetPicksOpenRecent.getPicks()
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       description: '/test/projects',
       direntType: DirentType.Directory,
       fileIcon: '',
       icon: '',
+      iconName: undefined,
       label: 'some-folder',
       matches: [],
       removeButton: true,
       uri: 'file:///test/projects/some-folder',
     },
   ])
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
 })
 
 test('getPicks decodes file uri paths for display while keeping the original uri', async () => {
@@ -36,19 +37,20 @@ test('getPicks decodes file uri paths for display while keeping the original uri
 
   const result = await GetPicksOpenRecent.getPicks()
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       description: '/test/projects',
       direntType: DirentType.Directory,
       fileIcon: '',
       icon: '',
+      iconName: undefined,
       label: 'workspace – ü',
       matches: [],
       removeButton: true,
       uri: 'file:///test/projects/workspace%20%E2%80%93%20%C3%BC',
     },
   ])
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
 })
 
 test('getPicks abbreviates the local home directory in descriptions', async () => {
@@ -61,7 +63,7 @@ test('getPicks abbreviates the local home directory in descriptions', async () =
 
   expect(result[0].description).toBe('~/Documents')
   expect(result[0].uri).toBe('file:///home/test/Documents/levivilet')
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
 })
 
 test('getPicks abbreviates the exact home directory', async () => {
@@ -73,7 +75,7 @@ test('getPicks abbreviates the exact home directory', async () => {
   const result = await GetPicksOpenRecent.getPicks()
 
   expect(result[0].description).toBe('~')
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
 })
 
 test('getPicks does not abbreviate a similarly prefixed directory', async () => {
@@ -85,7 +87,7 @@ test('getPicks does not abbreviate a similarly prefixed directory', async () => 
   const result = await GetPicksOpenRecent.getPicks()
 
   expect(result[0].description).toBe('/home/tester/Documents')
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
 })
 
 test('getPicks keeps the full local description when home information is unavailable', async () => {
@@ -97,7 +99,7 @@ test('getPicks keeps the full local description when home information is unavail
   const result = await GetPicksOpenRecent.getPicks()
 
   expect(result[0].description).toBe('/home/test/Documents')
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
 })
 
 test('getPicks does not abbreviate remote ssh descriptions with the local home directory', async () => {
@@ -108,8 +110,8 @@ test('getPicks does not abbreviate remote ssh descriptions with the local home d
 
   const result = await GetPicksOpenRecent.getPicks()
 
-  expect(result.map((pick) => pick.description)).toEqual(['~/Documents', '/home/test/Documents'])
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
+  expect(result.map((pick) => pick.description)).toStrictEqual(['~/Documents', '/home/test/Documents'])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
 })
 
 test('getPicks keeps non-file uris as label when no filesystem folder name can be derived', async () => {
@@ -120,19 +122,20 @@ test('getPicks keeps non-file uris as label when no filesystem folder name can b
 
   const result = await GetPicksOpenRecent.getPicks()
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       description: '',
       direntType: DirentType.Directory,
       fileIcon: '',
       icon: '',
+      iconName: undefined,
       label: 'vscode-remote://ssh-remote+dev/test/project',
       matches: [],
       removeButton: true,
       uri: 'vscode-remote://ssh-remote+dev/test/project',
     },
   ])
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
 })
 
 test('getPicks uses the remote folder name as label so remote ssh folders can be filtered', async () => {
@@ -144,7 +147,7 @@ test('getPicks uses the remote folder name as label so remote ssh folders can be
   const picks = await GetPicksOpenRecent.getPicks()
   const result = FilterQuickPickItems.filterQuickPickItems(picks, 'about')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       description: '/home/simon/Documents/levivilet',
       direntType: DirentType.Directory,
@@ -157,7 +160,7 @@ test('getPicks uses the remote folder name as label so remote ssh folders can be
       uri: 'remote-ssh://89.167.102.168/home/simon/Documents/levivilet/about%2Dview',
     },
   ])
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.getRecentlyOpened'], ['Workspace.getHomeDir']])
 })
 
 test.each([
@@ -173,12 +176,12 @@ test.each([
   })
 
   const picks = await GetPicksOpenRecent.getPicks()
-  expect(picks).toEqual([
+  expect(picks).toStrictEqual([
     { description, direntType: DirentType.Directory, fileIcon: '', icon: '', iconName, label, matches: [], removeButton: true, uri },
   ])
   const { icons } = await GetQuickPickFileIcons.getQuickPickFileIcons(picks, {})
-  expect(icons).toEqual([`folder-icon-for-${iconName}`])
-  expect(mockRpc.invocations).toEqual([
+  expect(icons).toStrictEqual([`folder-icon-for-${iconName}`])
+  expect(mockRpc.invocations).toStrictEqual([
     ['RecentlyOpened.getRecentlyOpened'],
     ['Workspace.getHomeDir'],
     ['IconTheme.getFolderIcon', { name: iconName }],

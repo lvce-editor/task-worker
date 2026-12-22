@@ -25,7 +25,7 @@ test('selectPick changes the active editor language id', async () => {
 
   const result = await selectPick(pick)
 
-  expect(mockRendererRpc.invocations).toEqual([
+  expect(mockRendererRpc.invocations).toStrictEqual([
     ['GetActiveEditor.getActiveEditorId'],
     ['Viewlet.executeViewletCommand', 7, 'setLanguageId', 'xyz', '/extensions/test/tokenizeXyz.js', true],
   ])

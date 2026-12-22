@@ -28,7 +28,7 @@ test('renderCss returns stylesheet command', () => {
     minimumSliderSize: 5,
     uid: 7,
   }
-  expect(RenderCss.renderCss(oldState, newState)).toEqual([
+  expect(RenderCss.renderCss(oldState, newState)).toStrictEqual([
     'Viewlet.setCss',
     7,
     `.QuickPick {
@@ -53,7 +53,7 @@ test('renderCss uses fallback height when quick pick height is 0', () => {
     height: 0,
   }
   const result = RenderCss.renderCss(oldState, newState)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'Viewlet.setCss',
     1,
     `.QuickPick {

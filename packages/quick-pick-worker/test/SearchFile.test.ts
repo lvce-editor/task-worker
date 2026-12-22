@@ -16,6 +16,6 @@ test('searchFile forwards to file search worker', async () => {
 
   const items = await SearchFile.searchFile('/test', 'test', true, '')
 
-  expect(items).toEqual(['/test/file.txt'])
-  expect(invocations).toEqual([['FileSearch.searchFile', '/test', 'test', true, '']])
+  expect(items).toStrictEqual(['/test/file.txt'])
+  expect(invocations).toStrictEqual([['FileSearch.searchFile', '/test', 'test', true, '']])
 })

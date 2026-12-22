@@ -18,7 +18,7 @@ test('returns instruction with line count', async () => {
 
   const result = await getPicksGoToLineBase()
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     description: '',
     direntType: 0,
     fileIcon: '',
@@ -27,8 +27,8 @@ test('returns instruction with line count', async () => {
     matches: [],
     uri: '',
   })
-  expect(mockRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId']])
-  expect(mockEditorRpc.invocations).toEqual([['Editor.getLines2', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId']])
+  expect(mockEditorRpc.invocations).toStrictEqual([['Editor.getLines2', 1]])
 })
 
 test('handles empty text', async () => {
@@ -47,7 +47,7 @@ test('handles empty text', async () => {
 
   const result = await getPicksGoToLineBase()
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     description: '',
     direntType: 0,
     fileIcon: '',
@@ -56,8 +56,8 @@ test('handles empty text', async () => {
     matches: [],
     uri: '',
   })
-  expect(mockRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId']])
-  expect(mockEditorRpc.invocations).toEqual([['Editor.getLines2', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId']])
+  expect(mockEditorRpc.invocations).toStrictEqual([['Editor.getLines2', 1]])
 })
 
 test('handles single line text', async () => {
@@ -76,7 +76,7 @@ test('handles single line text', async () => {
 
   const result = await getPicksGoToLineBase()
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     description: '',
     direntType: 0,
     fileIcon: '',
@@ -85,6 +85,6 @@ test('handles single line text', async () => {
     matches: [],
     uri: '',
   })
-  expect(mockRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId']])
-  expect(mockEditorRpc.invocations).toEqual([['Editor.getLines2', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId']])
+  expect(mockEditorRpc.invocations).toStrictEqual([['Editor.getLines2', 1]])
 })

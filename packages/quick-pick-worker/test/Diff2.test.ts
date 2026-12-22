@@ -41,7 +41,7 @@ test('diff2 returns empty array when oldState equals newState', () => {
   })
   QuickPickStates.set(uid, state, state)
   const result = Diff2.diff2(uid)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('diff2 returns diff result when states differ', () => {

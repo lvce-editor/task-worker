@@ -7,7 +7,7 @@ import * as QuickPickStrings from '../src/parts/QuickPickStrings/QuickPickString
 test('getQuickPickNoResultsVirtualDom', () => {
   const result = GetQuickPickNoResultsVirtualDom.getQuickPickNoResultsVirtualDom()
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'QuickPickItem QuickPickItemActive QuickPickStatus',

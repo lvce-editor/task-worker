@@ -54,5 +54,5 @@ test('returns empty patches for same state', () => {
 
   expect(result[0]).toBe(ViewletCommand.SetPatches)
   expect(result[1]).toBe(1)
-  expect(result[2]).toEqual([])
+  expect(result[2]).toStrictEqual([])
 })

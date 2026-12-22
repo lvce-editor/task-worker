@@ -9,7 +9,7 @@ test('returns pick at valid index', () => {
     { description: '', direntType: 1, fileIcon: '', icon: '', label: 'item3', matches: [], uri: '' },
   ]
   const result = GetPick.getPick(items, 1)
-  expect(result).toEqual({ description: '', direntType: 1, fileIcon: '', icon: '', label: 'item2', matches: [], uri: '' })
+  expect(result).toStrictEqual({ description: '', direntType: 1, fileIcon: '', icon: '', label: 'item2', matches: [], uri: '' })
 })
 
 test('returns undefined for index out of bounds', () => {

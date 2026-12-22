@@ -26,8 +26,8 @@ test('routes status bar commands without replacing the extension host connection
     await statusBarRpc.invoke('QuickPick.openStatusBarPicker', 'go-to-line', 3, 5)
     await ExtensionHostWorker.invoke('ExtensionHostQuickPick.renderQuickInput')
 
-    expect(rendererRpc.invocations).toEqual([['Viewlet.openWidget', 'QuickPick', 'go-to-line', 3, 5]])
-    expect(extensionHostRpc.invocations).toEqual([['ExtensionHostQuickPick.renderQuickInput']])
+    expect(rendererRpc.invocations).toStrictEqual([['Viewlet.openWidget', 'QuickPick', 'go-to-line', 3, 5]])
+    expect(extensionHostRpc.invocations).toStrictEqual([['ExtensionHostQuickPick.renderQuickInput']])
     expect(commandMap['QuickPick.handleStatusBarMessagePort']).toBe(handleStatusBarMessagePort)
   } finally {
     port1.close()

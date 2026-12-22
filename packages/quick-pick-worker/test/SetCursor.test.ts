@@ -9,7 +9,7 @@ test('setCursor calls Editor.cursorSet with correct row and column', async () =>
 
   await SetCursor.setCursor(5, 10)
 
-  expect(mockRpc.invocations).toEqual([['Editor.cursorSet', 5, 10]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cursorSet', 5, 10]])
 })
 
 test('setCursor works with zero indices', async () => {
@@ -19,7 +19,7 @@ test('setCursor works with zero indices', async () => {
 
   await SetCursor.setCursor(0, 0)
 
-  expect(mockRpc.invocations).toEqual([['Editor.cursorSet', 0, 0]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cursorSet', 0, 0]])
 })
 
 test('setCursor works with different row and column indices', async () => {
@@ -29,7 +29,7 @@ test('setCursor works with different row and column indices', async () => {
 
   await SetCursor.setCursor(42, 100)
 
-  expect(mockRpc.invocations).toEqual([['Editor.cursorSet', 42, 100]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cursorSet', 42, 100]])
 })
 
 test('setCursor handles large indices', async () => {
@@ -39,5 +39,5 @@ test('setCursor handles large indices', async () => {
 
   await SetCursor.setCursor(1000, 5000)
 
-  expect(mockRpc.invocations).toEqual([['Editor.cursorSet', 1000, 5000]])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cursorSet', 1000, 5000]])
 })

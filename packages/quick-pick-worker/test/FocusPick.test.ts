@@ -20,7 +20,7 @@ test('focusPick calls ColorTheme.setColorTheme for ColorTheme provider', async (
 
   await focusPick(QuickPickEntryId.ColorTheme, pick)
 
-  expect(mockRpc.invocations).toEqual([['ColorTheme.setColorTheme', 'dark']])
+  expect(mockRpc.invocations).toStrictEqual([['ColorTheme.setColorTheme', 'dark']])
 })
 
 test('focusPick does nothing for non-ColorTheme provider', async () => {
@@ -37,5 +37,5 @@ test('focusPick does nothing for non-ColorTheme provider', async () => {
   }
 
   await focusPick(QuickPickEntryId.File, pick)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

@@ -6,13 +6,9 @@ export const skip = 1
 export const name = 'quickpick.open-recent-remove'
 
 export const test: Test = async ({ Command, expect, Locator }) => {
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('RecentlyOpened.clearRecentlyOpened')
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('RecentlyOpened.addToRecentlyOpened', 'remote-ssh://one.example/test/one')
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('RecentlyOpened.addToRecentlyOpened', 'remote-ssh://two.example/test/two')
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   await Command.execute('QuickPick.showRecent')
 
   const items = Locator('.QuickPickItem')
@@ -37,7 +33,6 @@ export const test: Test = async ({ Command, expect, Locator }) => {
   const remainingItem = items.nth(0)
   const remainingLabel = remainingItem.locator('.QuickPickItemLabel')
   await expect(remainingLabel).toHaveText('two')
-  // eslint-disable-next-line e2e/prefer-typed-api -- pinned @lvce-editor/test-with-playwright does not type this fixture call
   const recentlyOpened = await Command.execute('RecentlyOpened.getRecentlyOpened')
   if (JSON.stringify(recentlyOpened) !== JSON.stringify(['remote-ssh://two.example/test/two'])) {
     throw new Error(`Unexpected recently opened entries: ${JSON.stringify(recentlyOpened)}`)

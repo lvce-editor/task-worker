@@ -15,7 +15,7 @@ test('toDirent', () => {
 
   const result = toDirent(pick)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     name: 'file.txt',
     path: '/test/file.txt',
     type: DirentType.File,
@@ -33,7 +33,7 @@ test('toDirent uses iconName when present', () => {
     matches: [],
     uri: 'file.ts',
   }
-  expect(toDirent(pick)).toEqual({
+  expect(toDirent(pick)).toStrictEqual({
     name: 'file.ts',
     path: 'file.ts',
     type: DirentType.File,

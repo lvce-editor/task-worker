@@ -82,7 +82,7 @@ test('selectItem calls selectIndex with correct index when label is found', asyn
 
   expect(closeWidgetCalled).toBe(true)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', 123], ['test-command']])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', 123], ['test-command']])
 })
 
 test('selectItem handles empty items array', async () => {

@@ -18,7 +18,7 @@ test('getPicks returns unique contributed language ids sorted by id', async () =
     platform: 1,
   })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       description: '',
       direntType: 7,
@@ -48,7 +48,7 @@ test('getPicks returns unique contributed language ids sorted by id', async () =
       },
     },
   ])
-  expect(mockRpc.invocations).toEqual([['Extensions.getLanguages', 1, '/assets']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getLanguages', 1, '/assets']])
 })
 
 test('getPicks uses a contributed file name for the icon', async () => {
@@ -64,7 +64,7 @@ test('getPicks uses a contributed file name for the icon', async () => {
     label: 'dockerfile',
     uri: 'Dockerfile',
   })
-  expect(mockRpc.invocations).toEqual([['Extensions.getLanguages', 0, '']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getLanguages', 0, '']])
 })
 
 test('getPicks omits the file icon request when a language has no file name', async () => {
@@ -80,7 +80,7 @@ test('getPicks omits the file icon request when a language has no file name', as
     label: 'custom',
     uri: '',
   })
-  expect(mockRpc.invocations).toEqual([['Extensions.getLanguages', 0, '']])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getLanguages', 0, '']])
 })
 
 test('getPicks returns an empty array when no languages are contributed', async () => {
@@ -88,6 +88,6 @@ test('getPicks returns an empty array when no languages are contributed', async 
     'Extensions.getLanguages': () => [],
   })
 
-  await expect(getPicks()).resolves.toEqual([])
-  expect(mockRpc.invocations).toEqual([['Extensions.getLanguages', 0, '']])
+  await expect(getPicks()).resolves.toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['Extensions.getLanguages', 0, '']])
 })

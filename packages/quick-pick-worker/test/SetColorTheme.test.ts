@@ -10,5 +10,5 @@ test('setColorTheme should invoke ColorTheme.setColorTheme with the provided id'
   const colorThemeId = 'dark-plus'
   await setColorTheme(colorThemeId)
 
-  expect(mockRpc.invocations).toEqual([['ColorTheme.setColorTheme', colorThemeId]])
+  expect(mockRpc.invocations).toStrictEqual([['ColorTheme.setColorTheme', colorThemeId]])
 })

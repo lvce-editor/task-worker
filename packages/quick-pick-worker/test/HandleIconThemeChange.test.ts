@@ -28,7 +28,7 @@ test('setDeltaY can clear stale cache and reload visible icons', async () => {
 
   const result = await setDeltaY(state, state.deltaY, true)
 
-  expect(result.icons).toEqual(['icon-for-file.txt'])
-  expect(result.fileIconCache).toEqual({ '/file.txt': 'icon-for-file.txt' })
-  expect(mockRpc.invocations).toEqual([['IconTheme.getFileIcon', { name: 'file.txt' }]])
+  expect(result.icons).toStrictEqual(['icon-for-file.txt'])
+  expect(result.fileIconCache).toStrictEqual({ '/file.txt': 'icon-for-file.txt' })
+  expect(mockRpc.invocations).toStrictEqual([['IconTheme.getFileIcon', { name: 'file.txt' }]])
 })

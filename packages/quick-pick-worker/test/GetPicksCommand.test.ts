@@ -24,7 +24,7 @@ test('getPicks returns builtin picks', async () => {
   consoleErrorSpy.mockRestore()
 
   expect(result).toHaveLength(3)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     args: undefined,
     description: '',
     direntType: 0,
@@ -41,7 +41,7 @@ test('getPicks returns builtin picks', async () => {
     id: 'QuickPick.changeLanguageMode',
     label: 'Change Language Mode',
   })
-  expect(mockRpc.invocations).toEqual([['Layout.getAllQuickPickMenuEntries'], ['ExtensionHost.getCommands', '', 0]])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getAllQuickPickMenuEntries'], ['ExtensionHost.getCommands', '', 0]])
 })
 
 test('getPicks returns extension picks with ext prefix', async () => {
@@ -57,7 +57,7 @@ test('getPicks returns extension picks with ext prefix', async () => {
   const result = await GetPicksCommand.getPicks('', ['', 0])
 
   expect(result).toHaveLength(3)
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     args: undefined,
     description: '',
     direntType: 0,
@@ -69,8 +69,8 @@ test('getPicks returns extension picks with ext prefix', async () => {
     uri: '',
   })
   expect((result[2] as CommandItem).id).toBe('ext.ext.command2')
-  expect((result[2] as CommandItem).args).toEqual(['arg1'])
-  expect(mockRpc.invocations).toEqual([['Layout.getAllQuickPickMenuEntries'], ['ExtensionHost.getCommands', '', 0]])
+  expect((result[2] as CommandItem).args).toStrictEqual(['arg1'])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getAllQuickPickMenuEntries'], ['ExtensionHost.getCommands', '', 0]])
 })
 
 test('getPicks combines builtin and extension picks', async () => {
@@ -86,7 +86,7 @@ test('getPicks combines builtin and extension picks', async () => {
   expect(result).toHaveLength(3)
   expect((result[0] as CommandItem).id).toBe('builtin1')
   expect((result[2] as CommandItem).id).toBe('ext.ext1')
-  expect(mockRpc.invocations).toEqual([['Layout.getAllQuickPickMenuEntries'], ['ExtensionHost.getCommands', '', 0]])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getAllQuickPickMenuEntries'], ['ExtensionHost.getCommands', '', 0]])
 })
 
 test('getPicks prints one warning for missing labels in extension picks', async () => {
@@ -103,7 +103,7 @@ test('getPicks prints one warning for missing labels in extension picks', async 
   expect(result[1].label).toBe('git.openFile')
   expect(consoleWarnSpy).toHaveBeenCalledTimes(1)
   expect(consoleWarnSpy).toHaveBeenCalledWith('[QuickPick] command git.openFile and 2 other commands have missing label')
-  expect(mockRpc.invocations).toEqual([['Layout.getAllQuickPickMenuEntries'], ['ExtensionHost.getCommands', '', 0]])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getAllQuickPickMenuEntries'], ['ExtensionHost.getCommands', '', 0]])
   consoleWarnSpy.mockRestore()
 })
 
@@ -122,7 +122,7 @@ test('getPicks handles missing id in extension picks', async () => {
   expect(result[1].label).toBe('Command without id')
   expect(consoleWarnSpy).toHaveBeenCalledTimes(1)
   expect(consoleWarnSpy).toHaveBeenCalledWith('[QuickPick] command Command without id has missing id')
-  expect(mockRpc.invocations).toEqual([['Layout.getAllQuickPickMenuEntries'], ['ExtensionHost.getCommands', '', 0]])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getAllQuickPickMenuEntries'], ['ExtensionHost.getCommands', '', 0]])
   consoleWarnSpy.mockRestore()
 })
 
@@ -141,7 +141,7 @@ test('getPicks handles extension picks error', async () => {
 
   expect(result).toHaveLength(2)
   expect((result[0] as CommandItem).id).toBe('builtin1')
-  expect(mockRpc.invocations).toEqual([['Layout.getAllQuickPickMenuEntries'], ['ExtensionHost.getCommands', '', 0]])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getAllQuickPickMenuEntries'], ['ExtensionHost.getCommands', '', 0]])
 })
 
 test('getPicks handles null extension picks', async () => {
@@ -155,7 +155,7 @@ test('getPicks handles null extension picks', async () => {
 
   expect(result).toHaveLength(2)
   expect((result[0] as CommandItem).id).toBe('builtin1')
-  expect(mockRpc.invocations).toEqual([['Layout.getAllQuickPickMenuEntries'], ['ExtensionHost.getCommands', '', 0]])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getAllQuickPickMenuEntries'], ['ExtensionHost.getCommands', '', 0]])
 })
 
 test('getPicks uses MenuEntriesState when Layout.getAllQuickPickMenuEntries fails', async () => {
@@ -173,7 +173,7 @@ test('getPicks uses MenuEntriesState when Layout.getAllQuickPickMenuEntries fail
   expect(result).toHaveLength(2)
   expect((result[0] as CommandItem).id).toBe('state1')
   expect(result[0].label).toBe('State 1')
-  expect(mockRpc.invocations).toEqual([['Layout.getAllQuickPickMenuEntries'], ['ExtensionHost.getCommands', '', 0]])
+  expect(mockRpc.invocations).toStrictEqual([['Layout.getAllQuickPickMenuEntries'], ['ExtensionHost.getCommands', '', 0]])
 })
 
 test('queries extension commands in the owning application', async () => {

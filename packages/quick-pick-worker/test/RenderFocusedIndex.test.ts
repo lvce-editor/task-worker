@@ -14,7 +14,7 @@ test('renders focused index', () => {
     focusedIndex: 1,
     minLineY: 0,
   }
-  expect(RenderFocusedIndex.renderFocusedIndex(oldState, newState)).toEqual(['Viewlet.send', 1, RenderMethod.SetFocusedIndex, 0, 1])
+  expect(RenderFocusedIndex.renderFocusedIndex(oldState, newState)).toStrictEqual(['Viewlet.send', 1, RenderMethod.SetFocusedIndex, 0, 1])
 })
 
 test('handles negative focused index', () => {
@@ -28,7 +28,7 @@ test('handles negative focused index', () => {
     focusedIndex: 0,
     minLineY: 0,
   }
-  expect(RenderFocusedIndex.renderFocusedIndex(oldState, newState)).toEqual(['Viewlet.send', 1, RenderMethod.SetFocusedIndex, -1, 0])
+  expect(RenderFocusedIndex.renderFocusedIndex(oldState, newState)).toStrictEqual(['Viewlet.send', 1, RenderMethod.SetFocusedIndex, -1, 0])
 })
 
 test('handles different uid', () => {
@@ -43,5 +43,5 @@ test('handles different uid', () => {
     minLineY: 0,
     uid: 2,
   }
-  expect(RenderFocusedIndex.renderFocusedIndex(oldState, newState)).toEqual(['Viewlet.send', 2, RenderMethod.SetFocusedIndex, 1, 2])
+  expect(RenderFocusedIndex.renderFocusedIndex(oldState, newState)).toStrictEqual(['Viewlet.send', 2, RenderMethod.SetFocusedIndex, 1, 2])
 })

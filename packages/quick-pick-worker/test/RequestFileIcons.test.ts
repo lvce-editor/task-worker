@@ -22,8 +22,8 @@ test('requests file icons', async () => {
   ]
 
   const result = await RequestFileIcons.requestFileIcons(requests)
-  expect(result).toEqual(['/icons/file.png', '/icons/other.png'])
-  expect(mockRpc.invocations).toEqual([
+  expect(result).toStrictEqual(['/icons/file.png', '/icons/other.png'])
+  expect(mockRpc.invocations).toStrictEqual([
     ['IconTheme.getFileIcon', { name: 'test.txt' }],
     ['IconTheme.getFileIcon', { name: 'other.txt' }],
   ])
@@ -48,8 +48,8 @@ test('requests folder icons', async () => {
   ]
 
   const result = await RequestFileIcons.requestFileIcons(requests)
-  expect(result).toEqual(['/icons/folder.png', '/icons/folder2.png'])
-  expect(mockRpc.invocations).toEqual([
+  expect(result).toStrictEqual(['/icons/folder.png', '/icons/folder2.png'])
+  expect(mockRpc.invocations).toStrictEqual([
     ['IconTheme.getFolderIcon', { name: 'folder1' }],
     ['IconTheme.getFolderIcon', { name: 'folder2' }],
   ])
@@ -62,8 +62,8 @@ test('handles empty requests array', async () => {
   })
 
   const result = await RequestFileIcons.requestFileIcons([])
-  expect(result).toEqual([])
-  expect(mockRpc.invocations).toEqual([])
+  expect(result).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('handles requests with no name', async () => {
@@ -78,6 +78,6 @@ test('handles requests with no name', async () => {
   ]
 
   const result = await RequestFileIcons.requestFileIcons(requests)
-  expect(result).toEqual(['', ''])
-  expect(mockRpc.invocations).toEqual([])
+  expect(result).toStrictEqual(['', ''])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

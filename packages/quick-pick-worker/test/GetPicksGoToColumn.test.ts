@@ -18,7 +18,7 @@ test('returns instruction when value is "::"', async () => {
 
   const result = await getPicksGoToColumn('::')
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     description: '',
     direntType: 0,
     fileIcon: '',
@@ -27,8 +27,8 @@ test('returns instruction when value is "::"', async () => {
     matches: [],
     uri: '',
   })
-  expect(mockRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId']])
-  expect(mockEditorRpc.invocations).toEqual([['Editor.getLines2', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId']])
+  expect(mockEditorRpc.invocations).toStrictEqual([['Editor.getLines2', 1]])
 })
 
 test('returns position preview when value starts with "::" and has number', async () => {
@@ -48,7 +48,7 @@ test('returns position preview when value starts with "::" and has number', asyn
   // eslint-disable-next-line sonarjs/no-hardcoded-ip
   const result = await getPicksGoToColumn('::5')
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     description: '',
     direntType: 0,
     fileIcon: '',
@@ -57,8 +57,8 @@ test('returns position preview when value starts with "::" and has number', asyn
     matches: [],
     uri: '',
   })
-  expect(mockRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId']])
-  expect(mockEditorRpc.invocations).toEqual([['Editor.getLines2', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId']])
+  expect(mockEditorRpc.invocations).toStrictEqual([['Editor.getLines2', 1]])
 })
 
 test('returns position preview for multi-line text', async () => {
@@ -78,7 +78,7 @@ test('returns position preview for multi-line text', async () => {
   // eslint-disable-next-line sonarjs/no-hardcoded-ip
   const result = await getPicksGoToColumn('::15')
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     description: '',
     direntType: 0,
     fileIcon: '',
@@ -87,8 +87,8 @@ test('returns position preview for multi-line text', async () => {
     matches: [],
     uri: '',
   })
-  expect(mockRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId']])
-  expect(mockEditorRpc.invocations).toEqual([['Editor.getLines2', 1]])
+  expect(mockRpc.invocations).toStrictEqual([['GetActiveEditor.getActiveEditorId']])
+  expect(mockEditorRpc.invocations).toStrictEqual([['Editor.getLines2', 1]])
 })
 
 test('returns empty array when value does not start with "::"', async () => {

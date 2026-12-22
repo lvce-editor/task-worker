@@ -3,17 +3,17 @@ import * as FilterQuickPickItem from '../src/parts/FilterQuickPickItem/FilterQui
 
 test('returns empty array for empty pattern', () => {
   const result = FilterQuickPickItem.filterQuickPickItem('', 'test')
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('returns empty array for empty word', () => {
   const result = FilterQuickPickItem.filterQuickPickItem('test', '')
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('returns empty array for no match', () => {
   const result = FilterQuickPickItem.filterQuickPickItem('xyz', 'test')
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test.each([

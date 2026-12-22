@@ -13,6 +13,9 @@ test('changes the active editor end of line sequence', async () => {
 
   const result = await selectPick(pick)
 
-  expect(mockRendererRpc.invocations).toEqual([['GetActiveEditor.getActiveEditorId'], ['Viewlet.executeViewletCommand', 7, 'setEndOfLine', 'crlf']])
+  expect(mockRendererRpc.invocations).toStrictEqual([
+    ['GetActiveEditor.getActiveEditorId'],
+    ['Viewlet.executeViewletCommand', 7, 'setEndOfLine', 'crlf'],
+  ])
   expect(result.command).toBe(QuickPickReturnValue.Hide)
 })

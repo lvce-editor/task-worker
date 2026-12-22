@@ -18,6 +18,6 @@ test.each([
 
   const result = await SelectPickGoToLine.selectPick(item, value)
 
-  expect(mockRpc.invocations).toEqual([['Editor.cursorSet', value3, 0], ['Editor.handleFocus']])
+  expect(mockRpc.invocations).toStrictEqual([['Editor.cursorSet', value3, 0], ['Editor.handleFocus']])
   expect(result.command).toBe(QuickPickReturnValue.Hide)
 })

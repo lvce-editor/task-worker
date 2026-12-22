@@ -119,5 +119,5 @@ test('calls setFocus with FocusQuickPickInput', async () => {
   const state: QuickPickState = { ...CreateDefaultState.createDefaultState() }
   await HandleFocus.handleFocus(state)
 
-  expect(mockRpc.invocations).toEqual([['Focus.setFocus', 20]])
+  expect(mockRpc.invocations).toStrictEqual([['Focus.setFocus', 20]])
 })

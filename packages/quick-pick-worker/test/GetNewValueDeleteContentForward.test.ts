@@ -3,7 +3,7 @@ import { getNewValueDeleteContentForward } from '../src/parts/GetNewValueDeleteC
 
 test('deletes character after cursor', () => {
   const result = getNewValueDeleteContentForward('hello', 0, 0, '')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     cursorOffset: 0,
     newValue: 'ello',
   })
@@ -11,7 +11,7 @@ test('deletes character after cursor', () => {
 
 test('deletes selected text', () => {
   const result = getNewValueDeleteContentForward('hello world', 0, 5, '')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     cursorOffset: 0,
     newValue: ' world',
   })
@@ -19,7 +19,7 @@ test('deletes selected text', () => {
 
 test('deletes character in middle', () => {
   const result = getNewValueDeleteContentForward('hello world', 5, 5, '')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     cursorOffset: 5,
     newValue: 'helloworld',
   })
@@ -27,7 +27,7 @@ test('deletes character in middle', () => {
 
 test('handles end of string', () => {
   const result = getNewValueDeleteContentForward('hello', 5, 5, '')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     cursorOffset: 5,
     newValue: 'hello',
   })

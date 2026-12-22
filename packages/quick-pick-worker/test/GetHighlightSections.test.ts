@@ -8,12 +8,12 @@ test('returns empty sections when no highlights', () => {
 
 test('creates single highlight section', () => {
   const result = getHighlightSections([0, 4], 'test')
-  expect(result).toEqual([{ highlighted: true, text: 'test' }])
+  expect(result).toStrictEqual([{ highlighted: true, text: 'test' }])
 })
 
 test('creates highlight with text before and after', () => {
   const result = getHighlightSections([1, 3], 'test')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { highlighted: false, text: 't' },
     { highlighted: true, text: 'es' },
     { highlighted: false, text: 't' },
@@ -22,7 +22,7 @@ test('creates highlight with text before and after', () => {
 
 test('creates multiple highlight sections', () => {
   const result = getHighlightSections([1, 3, 5, 7], 'testtest')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { highlighted: false, text: 't' },
     { highlighted: true, text: 'es' },
     { highlighted: false, text: 'tt' },
@@ -33,7 +33,7 @@ test('creates multiple highlight sections', () => {
 
 test('handles highlights at start and end', () => {
   const result = getHighlightSections([0, 2, 4, 6], 'testtest')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { highlighted: true, text: 'te' },
     { highlighted: false, text: 'st' },
     { highlighted: true, text: 'te' },

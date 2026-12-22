@@ -3,7 +3,7 @@ import { getNewValueInsertLineBreak } from '../src/parts/GetNewValueInsertLineBr
 
 test('preserves value and moves cursor to end of selection', () => {
   const result = getNewValueInsertLineBreak('hello world', 0, 5, '')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     cursorOffset: 5,
     newValue: 'hello world',
   })
@@ -11,7 +11,7 @@ test('preserves value and moves cursor to end of selection', () => {
 
 test('handles empty string', () => {
   const result = getNewValueInsertLineBreak('', 0, 0, '')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     cursorOffset: 0,
     newValue: '',
   })
@@ -19,7 +19,7 @@ test('handles empty string', () => {
 
 test('handles cursor at end', () => {
   const result = getNewValueInsertLineBreak('hello', 5, 5, '')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     cursorOffset: 5,
     newValue: 'hello',
   })

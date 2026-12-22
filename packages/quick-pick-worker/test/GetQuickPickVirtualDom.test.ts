@@ -5,13 +5,13 @@ test('getQuickPickVirtualDom with empty items', () => {
   const scrollBarHeight = 0
   const scrollBarTop = 0
   const result = GetQuickPickVirtualDom.getQuickPickVirtualDom([], scrollBarHeight, scrollBarTop)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { ariaLabel: 'Quick open', childCount: 2, className: 'Viewlet QuickPick', id: 'QuickPick', type: 4 },
     { childCount: 1, className: 'QuickPickHeader', type: 4 },
     { childCount: 1, className: 'QuickPickInputWrapper', type: 4 },
     {
-      ariaAutoComplete: 'list',
-      ariaExpanded: true,
+      'aria-autocomplete': 'list',
+      'aria-expanded': true,
       ariaLabel: 'Type the name of a command to run.',
       autocapitalize: 'off',
       autocomplete: 'off',

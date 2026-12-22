@@ -9,14 +9,14 @@ test('getScrollBarVirtualDom with no scrollbar needed', () => {
   const scrollBarHeight = 0
   const scrollBarTop = 20
   const result = GetScrollBarVirtualDom.getScrollBarVirtualDom(scrollBarHeight, scrollBarTop)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getScrollBarVirtualDom with scrollbar', () => {
   const scrollBarHeight = 100
   const scrollBarTop = 20
   const result = GetScrollBarVirtualDom.getScrollBarVirtualDom(scrollBarHeight, scrollBarTop)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: MergeClassNames.mergeClassNames(ClassNames.ScrollBar, ClassNames.ScrollBarSmall),

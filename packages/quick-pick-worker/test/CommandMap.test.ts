@@ -23,7 +23,7 @@ test('close command closes the quick pick for its uid', async () => {
 
   await commandMap['QuickPick.close'](uid)
 
-  expect(mockRpc.invocations).toEqual([['Viewlet.closeWidget', uid]])
+  expect(mockRpc.invocations).toStrictEqual([['Viewlet.closeWidget', uid]])
 })
 
 test('select current index waits for a pending input update', async () => {
@@ -67,7 +67,7 @@ test('select current index waits for a pending input update', async () => {
   resolvePicks([{ id: 'Workspace.close', label: 'Workspace: Close' }])
   await Promise.all([pendingInput, pendingSelection])
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Layout.getAllQuickPickMenuEntries'],
     ['ExtensionHost.getCommands', '', 0],
     ['Viewlet.closeWidget', uid],

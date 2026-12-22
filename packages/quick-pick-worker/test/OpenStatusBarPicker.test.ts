@@ -15,5 +15,5 @@ test.each([
 
   await commandMap['QuickPick.openStatusBarPicker'](picker, ...args)
 
-  expect(rendererRpc.invocations).toEqual([['Viewlet.openWidget', ViewletModuleId.QuickPick, picker, ...args]])
+  expect(rendererRpc.invocations).toStrictEqual([['Viewlet.openWidget', ViewletModuleId.QuickPick, picker, ...args]])
 })

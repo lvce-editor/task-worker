@@ -10,7 +10,7 @@ test('renders cursor offset', () => {
     cursorOffset: 5,
   }
 
-  expect(RenderCursorOffset.renderCursorOffset(oldState, newState)).toEqual(['Viewlet.send', 1, RenderMethod.SetCursorOffset, 5])
+  expect(RenderCursorOffset.renderCursorOffset(oldState, newState)).toStrictEqual(['Viewlet.send', 1, RenderMethod.SetCursorOffset, 5])
 })
 
 test('renders cursor offset of 0', () => {
@@ -20,7 +20,7 @@ test('renders cursor offset of 0', () => {
     cursorOffset: 0,
   }
 
-  expect(RenderCursorOffset.renderCursorOffset(oldState, newState)).toEqual(['Viewlet.send', 1, RenderMethod.SetCursorOffset, 0])
+  expect(RenderCursorOffset.renderCursorOffset(oldState, newState)).toStrictEqual(['Viewlet.send', 1, RenderMethod.SetCursorOffset, 0])
 })
 
 test('handles different uid', () => {
@@ -31,5 +31,5 @@ test('handles different uid', () => {
     uid: 2,
   }
 
-  expect(RenderCursorOffset.renderCursorOffset(oldState, newState)).toEqual(['Viewlet.send', 2, RenderMethod.SetCursorOffset, 10])
+  expect(RenderCursorOffset.renderCursorOffset(oldState, newState)).toStrictEqual(['Viewlet.send', 2, RenderMethod.SetCursorOffset, 10])
 })
