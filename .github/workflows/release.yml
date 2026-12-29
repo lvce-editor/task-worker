@@ -93,8 +93,6 @@ jobs:
 
       - run: npm publish --access public
         working-directory: ./.tmp/dist
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
 
       - name: Publish GitHub release
         env:
