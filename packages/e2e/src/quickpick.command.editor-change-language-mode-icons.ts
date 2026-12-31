@@ -3,7 +3,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 export const name = 'quickpick.command.editor-change-language-mode-icons'
 
 export const test: Test = async ({ expect, Extension, FileSystem, IconTheme, Locator, Main, QuickPick, Workspace }) => {
-  await Extension.addWebExtension(import.meta.resolve('../extension'))
+  await using _extension = await Extension.addWebExtension(import.meta.resolve('../extension'))
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.setFiles([
     { content: '<root>value</root>', uri: `${tmpDir}/xml.txt` },
